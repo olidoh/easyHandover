@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+/.idea/workspace.xml
+/.idea/libraries
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+
+# Relaunch: Build-Ausgaben, Logs und APKs nicht versionieren
+/app/build
+*.log
+*.apk
+output.json
+/.idea/caches
+local.properties.*
+
+# Signaturschluessel und Passwoerter nie versionieren
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+__pycache__/

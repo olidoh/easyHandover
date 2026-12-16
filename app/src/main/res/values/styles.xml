@@ -1,0 +1,67 @@
+<resources>
+
+    <!-- easyOvertaken-Design (wie easyTDD) auf Basis von Material 3 (hell/dunkel automatisch nach Systemeinstellung) -->
+    <style name="Theme.EasyOvertaken" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/tdd_primary</item>
+        <item name="colorOnPrimary">@color/tdd_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/tdd_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/tdd_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/tdd_inversePrimary</item>
+        <item name="colorSecondary">@color/tdd_secondary</item>
+        <item name="colorOnSecondary">@color/tdd_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/tdd_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/tdd_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/tdd_tertiary</item>
+        <item name="colorOnTertiary">@color/tdd_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/tdd_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/tdd_onTertiaryContainer</item>
+        <item name="colorError">@color/tdd_error</item>
+        <item name="colorOnError">@color/tdd_onError</item>
+        <item name="colorErrorContainer">@color/tdd_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/tdd_onErrorContainer</item>
+        <item name="android:colorBackground">@color/tdd_background</item>
+        <item name="colorOnBackground">@color/tdd_onBackground</item>
+        <item name="colorSurface">@color/tdd_surface</item>
+        <item name="colorOnSurface">@color/tdd_onSurface</item>
+        <item name="colorSurfaceVariant">@color/tdd_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/tdd_onSurfaceVariant</item>
+        <item name="colorOutline">@color/tdd_outline</item>
+        <item name="colorOutlineVariant">@color/tdd_outlineVariant</item>
+        <item name="colorSurfaceContainerLowest">@color/tdd_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/tdd_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/tdd_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/tdd_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/tdd_surfaceContainerHighest</item>
+        <item name="colorSurfaceInverse">@color/tdd_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/tdd_inverseOnSurface</item>
+
+        <!-- Eingabefelder mit Rahmen und mitlaufender Beschriftung -->
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+
+
+    <!-- Kopfleiste in easyTDD-Rot -->
+    <style name="ThemeOverlay.EasyOvertaken.AppBar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorOnSurface">@color/tdd_onAppBar</item>
+        <item name="colorOnSurfaceVariant">@color/tdd_onAppBar</item>
+        <item name="colorControlNormal">@color/tdd_onAppBar</item>
+        <item name="android:textColorPrimary">@color/tdd_onAppBar</item>
+        <item name="android:textColorSecondary">@color/tdd_onAppBar</item>
+    </style>
+
+    <style name="TextAppearance.EasyOvertaken.ActionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.EasyOvertaken.ActionSubtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.EasyOvertaken.Overline" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.EasyOvertaken.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+</resources>

@@ -1,0 +1,79 @@
+apply plugin: 'com.android.application'
+
+// Release-Signatur: keystore.properties (nicht im Git) mit storeFile, storePassword, keyAlias, keyPassword.
+// Fehlt die Datei, entsteht ein unsigniertes Release. Im GitHub-Workflow wird sie aus Secrets erzeugt.
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) signingFile.withReader('UTF-8') { signing.load(it) }
+
+android {
+    namespace = 'de.olidoh.easyovertaken'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'de.olidoh.easyovertaken'
+        minSdk 26
+        targetSdk 36
+        // versionCode bei JEDER Veroeffentlichung erhoehen (tools/version_erhoehen.py)
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    signingConfigs {
+        release {
+            if (signingFile.exists()) {
+                storeFile rootProject.file(signing.getProperty('storeFile'))
+                storePassword signing.getProperty('storePassword')
+                keyAlias signing.getProperty('keyAlias')
+                keyPassword signing.getProperty('keyPassword')
+            }
+        }
+    }
+
+    // "intern": eigene Organisation ueber Intune (Managed Google Play, private App)
+    // "store": spaetere oeffentliche Veroeffentlichung
+    flavorDimensions = ['vertrieb']
+    productFlavors {
+        intern {
+            dimension 'vertrieb'
+            applicationIdSuffix '.intern'
+        }
+        store {
+            dimension 'vertrieb'
+        }
+    }
+
+    buildTypes {
+        release {
+            if (signingFile.exists()) signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.core:core:1.16.0'
+    implementation 'androidx.fragment:fragment:1.8.8'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.exifinterface:exifinterface:1.4.2'
+
+    // Oberflaechentests auf der JVM (Robolectric)
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16'
+    testImplementation 'androidx.test:core:1.6.1'
+}
