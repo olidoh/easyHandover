@@ -34,7 +34,7 @@ env:
   # SHA-256 des Release-Zertifikats (easyovertaken-release.jks, CN=easyOvertaken), Kleinbuchstaben ohne Doppelpunkte.
   # Einmalig nach dem Erstellen des Schluessels eintragen, danach NIE aendern.
   # Weicht der Build davon ab, bricht der Workflow ab: andere Signatur = kein Update moeglich.
-  EXPECTED_CERT_SHA256: ''
+  EXPECTED_CERT_SHA256: f607d5461b0c1af26e189dc7e569ef29d5f5886193673c70407762ebd9246f6d
 
 
 jobs:
