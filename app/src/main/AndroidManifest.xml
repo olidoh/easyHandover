@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Synchronisierung (SharePoint, OneDrive, Dropbox, Nextcloud, Synology) und Adresssuche -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Nur fuer "Adresse vom Standort uebernehmen"; optional, nur waehrend der Nutzung. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -40,6 +43,16 @@
 
         <activity
             android:name=".ProtokollActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <activity
+            android:name=".ProtokollListeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <activity
+            android:name=".SyncActivity"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|adjustResize" />
 

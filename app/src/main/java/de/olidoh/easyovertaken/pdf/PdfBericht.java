@@ -58,6 +58,8 @@ public final class PdfBericht {
     private final TextPaint h3 = paint(10.5f, true, Color.BLACK);
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint strich = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** PdfDocument liest die Bildpunkte erst beim Abschliessen der Seite: Bilder bis dahin behalten. */
+    private final List<Bitmap> seitenBilder = new ArrayList<>();
 
     private PdfBericht(Protokoll p, ProtokollStore store) {
         this.p = p;
@@ -108,10 +110,6 @@ public final class PdfBericht {
         zeile(kd, "Bundesland", p.bundesland);
         zeile(kd, "Stadt", p.stadt);
         zeile(kd, "Adresse (Kunde)", p.adresse);
-        zeile(kd, "Key Account Management", p.keyAccount);
-        zeile(kd, "Property Manager", p.propertyManager);
-        zeile(kd, "KPM", p.kpm);
-        zeile(kd, "TPM", p.tpm);
         zeile(kd, "Beginn Mietverwaltungsvertrag", p.mvBeginn);
         zeile(kd, "Ende Mietverwaltungsvertrag", p.mvEnde);
         if (!p.vorlageDatum.isEmpty()) zeile(kd, "Grundlage", "Übergabeprotokoll vom " + p.vorlageDatum);
@@ -220,6 +218,8 @@ public final class PdfBericht {
         c.drawText(fuss, B - RAND - klein.measureText(fuss), H - 20, klein);
         doc.finishPage(seite);
         seite = null;
+        for (Bitmap b : seitenBilder) b.recycle();
+        seitenBilder.clear();
     }
 
     private void platz(float h) {
@@ -337,7 +337,7 @@ public final class PdfBericht {
                     float sc = Math.min(zw / b.getWidth(), maxH / b.getHeight());
                     float w = b.getWidth() * sc, h = b.getHeight() * sc;
                     c.drawBitmap(b, null, new RectF(x, y, x + w, y + h), null);
-                    b.recycle();
+                    seitenBilder.add(b);
                 }
                 zeichneText(fotos.get(nr + i).text, klein, x, y + zeileH + 2, zw);
             }
@@ -366,7 +366,7 @@ public final class PdfBericht {
                     float sc = Math.min(spaltenB / b.getWidth(), 56f / b.getHeight());
                     float w = b.getWidth() * sc, h = b.getHeight() * sc;
                     c.drawBitmap(b, null, new RectF(x, bildUnten - h, x + w, bildUnten), null);
-                    b.recycle();
+                    seitenBilder.add(b);
                 }
             }
             Paint linie = new Paint(Paint.ANTI_ALIAS_FLAG);

@@ -62,6 +62,8 @@ public class ProtokollActivity extends AppCompatActivity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable speichern = this::jetztSpeichern;
+    /** Nur wirklich geaenderte Protokolle speichern (sonst wuerde jedes Ansehen einen neuen Stand erzeugen). */
+    private boolean geaendertFlag;
 
     // Foto, das gerade in der Kamera-App aufgenommen wird
     private String fotoZiel;
@@ -182,13 +184,21 @@ public class ProtokollActivity extends AppCompatActivity {
 
     /** Nach jeder Eingabe: kurz warten, dann speichern. */
     public void geaendert() {
+        geaendertFlag = true;
         handler.removeCallbacks(speichern);
         handler.postDelayed(speichern, 700);
     }
 
     private void jetztSpeichern() {
         handler.removeCallbacks(speichern);
-        if (p != null) store.speichern(p);
+        if (p != null && geaendertFlag) store.speichern(p);
+        geaendertFlag = false;
+    }
+
+    /** Aenderung sofort speichern. */
+    private void sofortSpeichern() {
+        geaendertFlag = true;
+        jetztSpeichern();
     }
 
     public void zuTab(int t) {
@@ -224,7 +234,7 @@ public class ProtokollActivity extends AppCompatActivity {
                 Ui.knopfTonal(this, "Erneut senden", R.drawable.ic_send, v -> pdf(true)),
                 Ui.knopfRahmen(this, "Wieder öffnen", 0, v -> {
                     p.status = Protokoll.ENTWURF;
-                    jetztSpeichern();
+                    sofortSpeichern();
                     zeichnen(true);
                 }));
         View karte = (View) k.getParent();
@@ -279,7 +289,7 @@ public class ProtokollActivity extends AppCompatActivity {
         }
         Bilder.imHintergrund(() -> Bilder.aufbereiten(f), () -> {
             liste.add(name);
-            jetztSpeichern();
+            sofortSpeichern();
             zeichnen(true);
         });
     }
@@ -310,7 +320,7 @@ public class ProtokollActivity extends AppCompatActivity {
                             fotos.remove(name);
                             //noinspection ResultOfMethodCallIgnored
                             f.delete();
-                            jetztSpeichern();
+                            sofortSpeichern();
                             zeichnen(true);
                         })
                         .setNegativeButton("Abbrechen", null)
@@ -368,7 +378,7 @@ public class ProtokollActivity extends AppCompatActivity {
             }
             t.unterschrift = unterschriftDatei;
             t.unterschriftZeit = System.currentTimeMillis();
-            jetztSpeichern();
+            sofortSpeichern();
         }
         unterschriftIndex = -1;
         unterschriftDatei = null;
@@ -435,7 +445,7 @@ public class ProtokollActivity extends AppCompatActivity {
 
     private void abschliessenOhneFrage() {
         p.status = Protokoll.ABGESCHLOSSEN;
-        jetztSpeichern();
+        sofortSpeichern();
         zeichnen(false);
         pdf(true);
     }

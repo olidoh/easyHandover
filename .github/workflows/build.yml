@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+env:
+  MS_CLIENT_ID: ${{ vars.MS_CLIENT_ID }}
+  DROPBOX_APP_KEY: ${{ vars.DROPBOX_APP_KEY }}
+
 jobs:
   build:
     runs-on: ubuntu-latest

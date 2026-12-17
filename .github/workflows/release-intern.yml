@@ -27,6 +27,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # App-IDs fuer die Synchronisierung (nicht geheim), GitHub › Settings › Variables
+  MS_CLIENT_ID: ${{ vars.MS_CLIENT_ID }}
+  DROPBOX_APP_KEY: ${{ vars.DROPBOX_APP_KEY }}
   PACKAGE_NAME: de.olidoh.easyovertaken.intern
   # SHA-256 des Release-Zertifikats (easyovertaken-release.jks, CN=easyOvertaken), Kleinbuchstaben ohne Doppelpunkte.
   # Einmalig nach dem Erstellen des Schluessels eintragen, danach NIE aendern.

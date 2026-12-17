@@ -14,11 +14,14 @@ import androidx.core.content.FileProvider;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.io.File;
-import java.util.ArrayList;
+
 import java.util.List;
 
 import de.olidoh.easyovertaken.model.Protokoll;
 import de.olidoh.easyovertaken.model.ProtokollStore;
+import de.olidoh.easyovertaken.sync.Abgleich;
+import de.olidoh.easyovertaken.sync.Anbieter;
+import de.olidoh.easyovertaken.sync.Konten;
 import de.olidoh.easyovertaken.ui.Ui;
 import de.olidoh.easyovertaken.util.Bilder;
 import de.olidoh.easyovertaken.util.Rand;
@@ -46,6 +49,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         aufbauen();
+        automatischAbgleichen();
     }
 
     private void aufbauen() {
@@ -65,24 +69,53 @@ public class MainActivity extends AppCompatActivity {
                 "Abnahme mit den Daten einer früheren Übergabe vorbelegen – Vorher/Nachher im Bericht", v -> ausUebergabe());
 
         List<Protokoll> alle = store.alle();
-        Ui.abschnitt(inhalt, "Protokolle");
+        Ui.abschnitt(inhalt, alle.isEmpty() ? "Protokolle" : "Zuletzt bearbeitet");
         if (alle.isEmpty()) {
             LinearLayout leer = Ui.vertikal(this, 0);
             leer.setPadding(p, 0, p, 0);
             Ui.hinweis(leer, "Noch keine Protokolle vorhanden.");
             inhalt.addView(leer, Ui.breit());
         }
-        for (Protokoll pr : alle) {
+        for (int i = 0; i < Math.min(3, alle.size()); i++) {
+            Protokoll pr = alle.get(i);
             Ui.kachel(inhalt, pr.istUebergabe() ? R.drawable.ic_key : R.drawable.ic_fact_check, pr.titel(), untertitel(pr), v -> oeffnen(pr.id));
+        }
+        if (!alle.isEmpty()) {
+            Ui.kachel(inhalt, R.drawable.ic_search, "Alle Protokolle (" + alle.size() + ")", "Suchen und filtern nach Adresse, Mieter, Kunde, Datum …",
+                    v -> startActivity(new Intent(this, ProtokollListeActivity.class)));
         }
 
         Ui.abschnitt(inhalt, "Daten und Sicherung");
+        Ui.kachel(inhalt, R.drawable.ic_cloud_sync, "Synchronisierung", syncText(), v -> startActivity(new Intent(this, SyncActivity.class)));
         Ui.kachel(inhalt, R.drawable.ic_backup, "Protokolle und Fotos sichern", "ZIP-Datei erstellen und speichern oder teilen (z. B. OneDrive)", v -> sichern());
         Ui.kachel(inhalt, R.drawable.ic_restore, "Sicherung wiederherstellen", "ZIP-Datei auswählen und einspielen", v ->
                 sicherungWaehlen.launch(new String[]{"application/zip", "application/octet-stream", "application/x-zip-compressed"}));
     }
 
-    private String untertitel(Protokoll p) {
+    private String syncText() {
+        Konten k = new Konten(this);
+        Anbieter a = k.anbieter();
+        if (a == null) return "SharePoint, OneDrive, Dropbox, Nextcloud oder Synology einrichten";
+        if (Abgleich.laeuft()) return a.name + " · synchronisiere …";
+        if (k.letzterFehler() != null) return a.name + " · Fehler: " + k.letzterFehler();
+        long t = k.letzterAbgleich();
+        return a.name + (t == 0 ? "" : " · zuletzt " + java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(new java.util.Date(t)));
+    }
+
+    /** Automatisch abgleichen, wenn eingerichtet und der letzte Abgleich etwas her ist. */
+    private void automatischAbgleichen() {
+        Konten k = new Konten(this);
+        if (k.anbieter() == null || !k.automatisch() || Abgleich.laeuft()) return;
+        if (System.currentTimeMillis() - letzterAutoStart < 60_000) return;
+        letzterAutoStart = System.currentTimeMillis();
+        Abgleich.starten(this, e -> {
+            if (!isFinishing() && !isDestroyed()) aufbauen();
+        });
+    }
+
+    private static long letzterAutoStart;
+
+    static String untertitel(Protokoll p) {
         StringBuilder sb = new StringBuilder(p.artText()).append(" · ").append(p.datum);
         if (!p.mieteinheit.isEmpty() && !p.mieteinheit.equals(p.titel())) sb.append(" · ").append(p.mieteinheit);
         sb.append(" · ").append(p.raeume.size()).append(p.raeume.size() == 1 ? " Raum" : " Räume");
@@ -101,29 +134,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void ausUebergabe() {
-        List<Protokoll> uebergaben = new ArrayList<>();
-        for (Protokoll p : store.alle()) if (p.istUebergabe()) uebergaben.add(p);
-        if (uebergaben.isEmpty()) {
-            new MaterialAlertDialogBuilder(this)
-                    .setTitle("Keine Übergabe vorhanden")
-                    .setMessage("Es gibt noch kein Übergabeprotokoll auf diesem Gerät. Spiele bei Bedarf eine Sicherung ein oder lege eine neue Abnahme an.")
-                    .setPositiveButton("OK", null)
-                    .show();
+        boolean da = false;
+        for (Protokoll p : store.alle()) if (p.istUebergabe()) { da = true; break; }
+        if (da) {
+            startActivity(new Intent(this, ProtokollListeActivity.class).putExtra(ProtokollListeActivity.EXTRA_AUSWAHL, true));
             return;
         }
-        String[] namen = new String[uebergaben.size()];
-        for (int i = 0; i < namen.length; i++) {
-            Protokoll p = uebergaben.get(i);
-            namen[i] = p.titel() + " – " + p.datum;
-        }
+        ausUebergabeAlt();
+    }
+
+    private void ausUebergabeAlt() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Übergabe auswählen")
-                .setItems(namen, (d, i) -> {
-                    Protokoll a = uebergaben.get(i).alsAbnahme();
-                    store.speichern(a);
-                    oeffnen(a.id);
-                })
-                .setNegativeButton("Abbrechen", null)
+                .setTitle("Keine Übergabe vorhanden")
+                .setMessage("Es gibt noch kein Übergabeprotokoll auf diesem Gerät. Synchronisiere die Protokolle, spiele eine Sicherung ein oder lege eine neue Abnahme an.")
+                .setPositiveButton("OK", null)
                 .show();
     }
 

@@ -72,6 +72,8 @@ public class OberflaecheTest {
         ProtokollActivity a = c.get();
         View inhalt = a.findViewById(R.id.inhalt);
         assertTrue(enthaelt(inhalt, "Teilnehmende"));
+        assertTrue(enthaelt(inhalt, "Beginn Mietverwaltungsvertrag"));
+        assertTrue(!enthaelt(inhalt, "TPM") && !enthaelt(inhalt, "Key Account"));
         TabLayout tabs = a.findViewById(R.id.tabs);
         String[] erwartet = {"Kopfdaten", "Zustand", "Zählerstände", "Schlüssel", "Unterschriften"};
         for (int i = 0; i < 5; i++) {
@@ -93,6 +95,25 @@ public class OberflaecheTest {
         } catch (IllegalStateException e) {
             org.junit.Assume.assumeTrue("PdfDocument unter Robolectric nicht verfuegbar", false);
         }
+    }
+
+    @Test
+    public void listeUndSynchronisierung() {
+        android.content.Context ctx = ApplicationProvider.getApplicationContext();
+        ProtokollStore store = new ProtokollStore(ctx);
+        Protokoll p = Protokoll.neu(Protokoll.UEBERGABE);
+        p.liegenschaft = "Hallenweg 7";
+        store.speichern(p);
+        ProtokollListeActivity l = Robolectric.buildActivity(ProtokollListeActivity.class).setup().get();
+        assertTrue(enthaelt(l.findViewById(R.id.inhalt), "Hallenweg 7"));
+        ProtokollListeActivity w = Robolectric.buildActivity(ProtokollListeActivity.class,
+                new Intent(ctx, ProtokollListeActivity.class).putExtra(ProtokollListeActivity.EXTRA_AUSWAHL, true)).setup().get();
+        assertTrue(enthaelt(w.findViewById(R.id.inhalt), "Hallenweg 7"));
+        SyncActivity s = Robolectric.buildActivity(SyncActivity.class).setup().get();
+        View si = s.findViewById(R.id.inhalt);
+        assertTrue(enthaelt(si, "Nextcloud") && enthaelt(si, "Synology") && enthaelt(si, "SharePoint") && enthaelt(si, "Dropbox"));
+        MainActivity m = Robolectric.buildActivity(MainActivity.class).setup().get();
+        assertTrue(enthaelt(m.findViewById(R.id.inhalt), "Synchronisierung"));
     }
 
     @Test

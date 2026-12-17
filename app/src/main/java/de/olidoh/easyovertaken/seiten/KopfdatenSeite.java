@@ -10,12 +10,15 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 import de.olidoh.easyovertaken.ProtokollActivity;
 import de.olidoh.easyovertaken.R;
@@ -61,13 +64,7 @@ public class KopfdatenSeite extends Seite {
 
         // Objekt
         LinearLayout obj = Ui.karte(seite, "Objekt");
-        TextInputEditText datum = Ui.feld(obj, "Datum " + p.artText(), p.datum, null);
-        datum.setFocusable(false);
-        datum.setOnClickListener(v -> datumWaehlen(datum));
-        Ui.feldLayout(datum).setEndIconMode(com.google.android.material.textfield.TextInputLayout.END_ICON_CUSTOM);
-        Ui.feldLayout(datum).setEndIconDrawable(R.drawable.ic_event);
-        Ui.feldLayout(datum).setEndIconContentDescription("Datum wählen");
-        Ui.feldLayout(datum).setEndIconOnClickListener(v -> datumWaehlen(datum));
+        datumsFeld(obj, "Datum " + p.artText(), () -> p.datum, t -> p.datum = t);
 
         TextInputEditText lieg = Ui.feld(obj, "Adresse der Liegenschaft", p.liegenschaft, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_POSTAL_ADDRESS | InputType.TYPE_TEXT_FLAG_CAP_WORDS,
                 s -> { p.liegenschaft = s; a.titelSetzen(); a.geaendert(); });
@@ -82,17 +79,8 @@ public class KopfdatenSeite extends Seite {
         Ui.auswahl(v, "Bundesland", BUNDESLAENDER, p.bundesland, s -> { p.bundesland = s; a.geaendert(); });
         Ui.feld(v, "Stadt", p.stadt, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, s -> { p.stadt = s; a.geaendert(); });
         Ui.feld(v, "Adresse (Kunde)", p.adresse, s -> { p.adresse = s; a.geaendert(); });
-        Ui.feld(v, "Key Account Management", p.keyAccount, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, s -> { p.keyAccount = s; a.geaendert(); });
-        Ui.feld(v, "Property Manager", p.propertyManager, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, s -> { p.propertyManager = s; a.geaendert(); });
-        Ui.feld(v, "KPM", p.kpm, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, s -> { p.kpm = s; a.geaendert(); });
-        Ui.feld(v, "TPM", p.tpm, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, s -> { p.tpm = s; a.geaendert(); });
-        LinearLayout mv = Ui.horizontal(a, 10);
-        LinearLayout mv1 = Ui.vertikal(a, 0), mv2 = Ui.vertikal(a, 0);
-        mv.addView(mv1, Ui.gewicht(1));
-        mv.addView(mv2, Ui.gewicht(1));
-        Ui.feld(mv1, "Beginn MV-Vertrag", p.mvBeginn, InputType.TYPE_CLASS_DATETIME | InputType.TYPE_DATETIME_VARIATION_DATE, s -> { p.mvBeginn = s; a.geaendert(); });
-        Ui.feld(mv2, "Ende MV-Vertrag", p.mvEnde, InputType.TYPE_CLASS_DATETIME | InputType.TYPE_DATETIME_VARIATION_DATE, s -> { p.mvEnde = s; a.geaendert(); });
-        v.addView(mv, Ui.breit());
+        datumsFeld(v, "Beginn Mietverwaltungsvertrag", () -> p.mvBeginn, t -> p.mvBeginn = t);
+        datumsFeld(v, "Ende Mietverwaltungsvertrag", () -> p.mvEnde, t -> p.mvEnde = t);
 
         // Teilnehmende
         LinearLayout t = Ui.karte(seite, "Teilnehmende");
@@ -129,19 +117,40 @@ public class KopfdatenSeite extends Seite {
         weiter(seite, "weiter: Räume", ProtokollActivity.TAB_RAEUME);
     }
 
-    private void datumWaehlen(TextInputEditText feld) {
+    /** Feld, das beim Antippen eine Datumsauswahl oeffnet; das Muelleimer-Symbol leert es. */
+    private void datumsFeld(LinearLayout parent, String label, Supplier<String> lesen, Consumer<String> schreiben) {
+        TextInputEditText feld = Ui.feld(parent, label, lesen.get(), null);
+        feld.setFocusable(false);
+        feld.setCursorVisible(false);
+        feld.setOnClickListener(v -> datumWaehlen(feld, label, lesen, schreiben));
+        TextInputLayout til = Ui.feldLayout(feld);
+        til.setStartIconDrawable(R.drawable.ic_event);
+        til.setStartIconContentDescription("Datum wählen");
+        til.setStartIconOnClickListener(v -> datumWaehlen(feld, label, lesen, schreiben));
+        til.setEndIconMode(TextInputLayout.END_ICON_CUSTOM);
+        til.setEndIconDrawable(R.drawable.ic_delete);
+        til.setEndIconContentDescription("Datum leeren");
+        til.setEndIconOnClickListener(v -> {
+            schreiben.accept("");
+            feld.setText("");
+            a.geaendert();
+        });
+    }
+
+    private void datumWaehlen(TextInputEditText feld, String titel, Supplier<String> lesen, Consumer<String> schreiben) {
         SimpleDateFormat f = new SimpleDateFormat("dd.MM.yyyy", Locale.GERMANY);
         f.setTimeZone(TimeZone.getTimeZone("UTC"));
         long sel = MaterialDatePicker.todayInUtcMilliseconds();
         try {
-            Date d = f.parse(p.datum);
+            Date d = f.parse(lesen.get());
             if (d != null) sel = d.getTime();
         } catch (ParseException ignored) {
         }
-        MaterialDatePicker<Long> dp = MaterialDatePicker.Builder.datePicker().setTitleText("Datum").setSelection(sel).build();
+        MaterialDatePicker<Long> dp = MaterialDatePicker.Builder.datePicker().setTitleText(titel).setSelection(sel).build();
         dp.addOnPositiveButtonClickListener(ms -> {
-            p.datum = f.format(new Date(ms));
-            feld.setText(p.datum);
+            String t = f.format(new Date(ms));
+            schreiben.accept(t);
+            feld.setText(t);
             a.geaendert();
         });
         dp.show(a.getSupportFragmentManager(), "datum");

@@ -96,6 +96,20 @@ public class Protokoll {
         return true;
     }
 
+    /** Alle Foto- und Unterschriftsdateien, auf die das Protokoll verweist. */
+    public List<String> dateien() {
+        List<String> l = new ArrayList<>();
+        for (Raum r : raeume) {
+            l.addAll(r.fotos);
+            for (Bauteil b : r.bauteile) l.addAll(b.fotos);
+        }
+        for (Zaehler z : zaehler) l.addAll(z.fotos);
+        l.addAll(schluesselFotos);
+        l.addAll(sonstigesFotos);
+        for (Teilnehmer t : teilnehmer) if (t.hatUnterschrieben()) l.add(t.unterschrift);
+        return l;
+    }
+
     /** Neue Abnahme, vorbelegt mit den Daten dieser Uebergabe (Zustaende als "vorher"). */
     public Protokoll alsAbnahme() {
         Protokoll a = fromJson(toJson());

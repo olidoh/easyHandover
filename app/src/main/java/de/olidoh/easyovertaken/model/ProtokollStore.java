@@ -69,6 +69,16 @@ public final class ProtokollStore {
 
     public synchronized void speichern(Protokoll p) {
         p.geaendert = System.currentTimeMillis();
+        schreiben(p);
+    }
+
+    /** Speichert mit dem Aenderungszeitpunkt aus dem Protokoll (fuer die Synchronisierung). */
+    public synchronized void speichernWieGeladen(Protokoll p) {
+        schreiben(p);
+        geloeschtEntfernen(p.id);
+    }
+
+    private void schreiben(Protokoll p) {
         File dir = ordner(p.id);
         File tmp = new File(dir, DATEI + ".tmp");
         File ziel = new File(dir, DATEI);
@@ -86,8 +96,65 @@ public final class ProtokollStore {
         }
     }
 
-    public void loeschen(String id) {
+    /** Loescht das Protokoll und merkt sich das fuer die Synchronisierung (damit es nicht zurueckkommt). */
+    public synchronized void loeschen(String id) {
         loeschenRekursiv(new File(basis, id));
+        java.util.Map<String, Long> g = geloeschte();
+        g.put(id, System.currentTimeMillis());
+        geloeschteSchreiben(g);
+    }
+
+    /** Loescht ohne Vermerk (das Protokoll wurde auf einem anderen Geraet geloescht). */
+    public synchronized void loeschenOhneVermerk(String id) {
+        loeschenRekursiv(new File(basis, id));
+    }
+
+    private File geloeschtDatei() {
+        return new File(basis.getParentFile(), "geloescht.json");
+    }
+
+    /** Geloeschte Protokolle: Id -> Zeitpunkt. */
+    public synchronized java.util.Map<String, Long> geloeschte() {
+        java.util.Map<String, Long> m = new java.util.HashMap<>();
+        File f = geloeschtDatei();
+        if (!f.isFile()) return m;
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(lesen(f));
+            java.util.Iterator<String> it = o.keys();
+            while (it.hasNext()) {
+                String k = it.next();
+                m.put(k, o.optLong(k));
+            }
+        } catch (Exception ignored) {
+        }
+        return m;
+    }
+
+    private void geloeschtEntfernen(String id) {
+        java.util.Map<String, Long> g = geloeschte();
+        if (g.remove(id) != null) geloeschteSchreiben(g);
+    }
+
+    private void geloeschteSchreiben(java.util.Map<String, Long> g) {
+        org.json.JSONObject o = new org.json.JSONObject();
+        for (java.util.Map.Entry<String, Long> e : g.entrySet()) J.put(o, e.getKey(), e.getValue());
+        try (OutputStream out = new FileOutputStream(geloeschtDatei())) {
+            out.write(o.toString().getBytes(StandardCharsets.UTF_8));
+        } catch (IOException ignored) {
+        }
+    }
+
+    public static byte[] bytes(File f) throws IOException {
+        try (InputStream in = new FileInputStream(f)) {
+            byte[] buf = new byte[(int) f.length()];
+            int off = 0;
+            while (off < buf.length) {
+                int n = in.read(buf, off, buf.length - off);
+                if (n < 0) break;
+                off += n;
+            }
+            return buf;
+        }
     }
 
     public static void loeschenRekursiv(File f) {

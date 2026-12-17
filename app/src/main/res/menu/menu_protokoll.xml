@@ -9,6 +9,8 @@
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/aktion_loeschen"
+        android:icon="@drawable/ic_delete"
         android:title="@string/protokoll_loeschen"
-        app:showAsAction="never" />
+        app:iconTint="@color/tdd_onAppBar"
+        app:showAsAction="always" />
 </menu>

@@ -6,6 +6,12 @@ def signing = new Properties()
 def signingFile = rootProject.file('keystore.properties')
 if (signingFile.exists()) signingFile.withReader('UTF-8') { signing.load(it) }
 
+// Wert aus gradle.properties / -P oder Umgebungsvariable, sonst leer
+def wert(String name) {
+    def v = project.findProperty(name) ?: System.getenv(name)
+    return v == null ? '' : v.toString().trim()
+}
+
 android {
     namespace = 'de.olidoh.easyovertaken'
     compileSdk 36
@@ -17,6 +23,13 @@ android {
         // versionCode bei JEDER Veroeffentlichung erhoehen (tools/version_erhoehen.py)
         versionCode 1
         versionName '1.0.0'
+
+        // Anmeldung bei Microsoft (SharePoint, OneDrive) und Dropbox per AppAuth, Umleitungs-URI de.olidoh.easyovertaken://auth
+        manifestPlaceholders = [appAuthRedirectScheme: 'de.olidoh.easyovertaken']
+        // App-IDs sind nicht geheim. Gesetzt ueber gradle.properties / Umgebung bzw. GitHub-Variablen MS_CLIENT_ID und DROPBOX_APP_KEY.
+        // Leer = Ziel in der App "noch nicht freigeschaltet" (siehe docs/Synchronisierung.md).
+        buildConfigField 'String', 'MS_CLIENT_ID', "\"${wert('MS_CLIENT_ID')}\""
+        buildConfigField 'String', 'DROPBOX_APP_KEY', "\"${wert('DROPBOX_APP_KEY')}\""
     }
 
     testOptions {
@@ -71,6 +84,8 @@ dependencies {
     implementation 'androidx.fragment:fragment:1.8.8'
     implementation 'com.google.android.material:material:1.13.0'
     implementation 'androidx.exifinterface:exifinterface:1.4.2'
+    implementation 'net.openid:appauth:0.11.1'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
 
     // Oberflaechentests auf der JVM (Robolectric)
     testImplementation 'junit:junit:4.13.2'
