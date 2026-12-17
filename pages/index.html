@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>easyOvertaken – Anleitung</title>
+<meta name="description" content="easyOvertaken – Android-App für Übergabe- und Abnahmeprotokolle von Mietflächen mit Fotos, Zählerständen, Schlüsseln, Unterschriften und PDF-Bericht.">
+<style>
+:root{--akzent:#960019;--akzent-hell:#f7e6e9;--text:#1f1f1f;--grau:#5f5f5f;--linie:#e3e3e3;--flaeche:#fafafa}
+@media (prefers-color-scheme:dark){:root{--akzent:#e06a7d;--akzent-hell:#3a1a20;--text:#ececec;--grau:#b0b0b0;--linie:#383838;--flaeche:#1b1b1b}body{background:#121212}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6;color:var(--text)}
+header{background:var(--akzent);color:#fff;padding:28px 0 22px}
+header .inner,footer .inner{padding:0 20px}
+header .inner,main,footer .inner{max-width:780px;margin:0 auto}
+header h1{margin:0;font-size:1.9rem;line-height:1.2}
+header p{margin:6px 0 0;opacity:.92}
+nav{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:6px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:.95rem}
+nav a.aktiv{background:#fff;color:#960019;border-color:#fff}
+main{padding:8px 20px 40px}
+h2{font-size:1.3rem;margin:34px 0 8px;color:var(--akzent)}
+h3{font-size:1.05rem;margin:22px 0 4px}
+a{color:var(--akzent)}
+ul,ol{padding-left:1.3em}
+li{margin:4px 0}
+.kurz{background:var(--akzent-hell);border-left:4px solid var(--akzent);padding:14px 18px;border-radius:6px;margin:22px 0}
+.kurz ul{margin:6px 0 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--linie)}
+th{background:var(--flaeche)}
+code{font-size:.9em;background:var(--flaeche);padding:1px 5px;border-radius:4px;border:1px solid var(--linie)}
+.adresse{background:var(--flaeche);border:1px solid var(--linie);border-radius:6px;padding:12px 16px}
+footer{border-top:1px solid var(--linie);color:var(--grau);font-size:.9rem;padding:18px 0 30px}
+footer a{color:var(--grau)}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<h1>easyOvertaken</h1>
+<p>Übergabe und Abnahme von Mietflächen – protokollieren, unterschreiben, als PDF versenden</p>
+<nav><a href="./" class="aktiv">Anleitung</a><a href="datenschutz/">Datenschutz</a><a href="https://github.com/olidoh/easyovertaken">Quellcode auf GitHub</a></nav>
+</div></header>
+<main>
+
+<div class="kurz"><strong>Auf einen Blick</strong>
+<ul>
+<li>Übergabe- und Abnahmeprotokolle für Wohnungen, Büros, Hallen, Gastro- und Einzelhandelsflächen, Garagen und Stellplätze.</li>
+<li>Räume mit Zustand je Bauteil, Mängel mit Fotos, Zählerstände, Schlüssel und Unterschriften aller Beteiligten.</li>
+<li>Fertiger Bericht als PDF, Versand per E-Mail, auf Wunsch Synchronisierung mit SharePoint, OneDrive, Dropbox, Nextcloud oder Synology.</li>
+<li>Keine Werbung, kein Tracking, kein eigener Server.</li>
+</ul></div>
+
+<h2>Neues Protokoll</h2>
+<p>Auf der Startseite wählen Sie <strong>Übergabe</strong> oder <strong>Abnahme</strong>. Mit <strong>Aus Übergabe abnehmen</strong> wählen Sie eine frühere Übergabe aus: Die Abnahme übernimmt Objekt, Teilnehmende, Räume, Zähler und Schlüssel. Zustände, Zählerstände und Schlüsselanzahl der Übergabe stehen dann als „Bei Übergabe“ daneben und im Bericht – so ist der Vorher-Nachher-Vergleich sofort sichtbar.</p>
+<p>Unter <strong>Alle Protokolle</strong> finden Sie jedes Protokoll über die Suche (Adresse, Mieter, Kunde, Datum, Personen) und die Filter Übergaben, Abnahmen, Entwürfe und Abgeschlossen.</p>
+
+<h2>Die Reiter eines Protokolls</h2>
+<h3>Kopfdaten</h3>
+<p>Art des Protokolls, Datum, Adresse der Liegenschaft (auf Wunsch über <em>Adresse vom Standort übernehmen</em>), Lage der Mieteinheit, Fläche und Mieter. Darunter die Vertragsdaten (Kunde, Bundesland, Stadt, Beginn und Ende des Mietverwaltungsvertrags) und die <strong>Teilnehmenden</strong> mit Rolle, Name und E-Mail-Adresse.</p>
+<h3>Räume</h3>
+<p>Oben wechseln Sie zwischen den Räumen oder legen einen neuen an. Die Raumart wählen Sie aus der Liste oder tippen sie frei ein. Für jedes Bauteil tippen Sie <strong>i.O.</strong> (in Ordnung), <strong>Mangel</strong> oder <strong>n.v.</strong> (nicht vorhanden). Bei einem Mangel erscheinen ein Feld für die Beschreibung und der Knopf für Fotos. <em>Rest i.O.</em> setzt alle noch offenen Bauteile auf „in Ordnung“. Bauteile lange drücken, um sie umzubenennen oder zu entfernen.</p>
+<h3>Zähler</h3>
+<p>Strom, Wasser, Gas, Wärme und weitere Zähler mit Zählernummer, Stand und Foto.</p>
+<h3>Schlüssel</h3>
+<p>Schlüssel mit Bezeichnung, Nummer bzw. Schließanlage und Anzahl, dazu Fotos der übergebenen Schlüssel.</p>
+<h3>Abschluss</h3>
+<p>Zusammenfassung, Vereinbarungen (zum Beispiel Fristen zur Mängelbeseitigung), die <strong>Unterschriften</strong> aller Teilnehmenden – Datum und Uhrzeit werden dabei automatisch erfasst – und der Versand. <em>Protokoll abschließen &amp; senden</em> erzeugt das PDF und öffnet Ihre Mail-App mit allen Empfängern. Abgeschlossene Protokolle lassen sich erst nach <em>Wieder öffnen</em> ändern.</p>
+
+<h2>PDF-Bericht</h2>
+<p>Das Symbol oben rechts im Protokoll zeigt jederzeit eine PDF-Vorschau. Der Bericht enthält Objektdaten, Teilnehmende, alle Räume mit Zustand und Mängeln, Fotos, Zählerstände, Schlüssel, Vereinbarungen und die Unterschriften.</p>
+
+<h2>Synchronisierung</h2>
+<p>Unter <strong>Synchronisierung</strong> auf der Startseite verbinden Sie die App mit <strong>SharePoint</strong>, <strong>OneDrive</strong>, <strong>Dropbox</strong>, <strong>Nextcloud</strong> oder einem <strong>Synology NAS</strong>. Alle Protokolle mit Fotos und Unterschriften werden dann zwischen Ihren Geräten abgeglichen, abgeschlossene Protokolle liegen zusätzlich als PDF im Ordner <code>Berichte</code>. Bei SharePoint regeln die Berechtigungen der Site, wer die Protokolle sehen darf.</p>
+<ul>
+<li><strong>Nextcloud:</strong> Serveradresse, Benutzername und ein App-Passwort (Nextcloud › Einstellungen › Sicherheit).</li>
+<li><strong>Synology:</strong> Paket „WebDAV Server“ mit HTTPS (Port 5006), Adresse samt freigegebenem Ordner, z. B. <code>nas.example.de:5006/home</code>.</li>
+<li><strong>SharePoint:</strong> Adresse der Site und Name der Dokumentbibliothek, Anmeldung mit dem Arbeitskonto.</li>
+</ul>
+
+<h2>Sichern und Übertragen</h2>
+<p>Ohne Synchronisierung sichern Sie alle Protokolle samt Fotos unter <strong>Protokolle und Fotos sichern</strong> als ZIP-Datei und spielen sie auf einem anderen Gerät mit <strong>Sicherung wiederherstellen</strong> wieder ein.</p>
+
+</main>
+<footer><div class="inner">
+© 2026 Marc-Oliver Dohrenbusch · Quellcode unter der <a href="https://github.com/olidoh/easyovertaken/blob/main/LICENSE">Apache-Lizenz 2.0</a> ·
+<a href="https://oliver-dohrenbusch.de/impressum.html">Impressum</a> · <a href="https://oliver-dohrenbusch.de">oliver-dohrenbusch.de</a> · <a class="em" href="#" data-k="114.118.117.123.104.114.123.71.118.115.112.125.108.121.52.107.118.111.121.108.117.105.124.122.106.111.53.107.108" data-t="Kontakt">Kontakt</a>
+</div></footer>
+<script>
+document.querySelectorAll('a.em').forEach(function(e){
+ var a=e.getAttribute('data-k').split('.').map(function(n){return String.fromCharCode(n-7)}).join('');
+ e.setAttribute('href','mai'+'lto:'+a); e.textContent=e.getAttribute('data-t')||a;});
+</script>
+</body>
+</html>

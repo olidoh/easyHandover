@@ -30,4 +30,6 @@ Alle Daten bleiben auf dem Gerät (`files/protokolle/<id>/`), keine Cloud-Anbind
 | `intern` (Intune, Managed Google Play) | `de.olidoh.easyovertaken.intern` |
 | `store` (später öffentlich) | `de.olidoh.easyovertaken` |
 
+Anleitung und Datenschutz: <https://easyovertaken.oliver-dohrenbusch.de/> (Quelle in `pages/`).
+
 Lizenz: Apache 2.0

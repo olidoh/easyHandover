@@ -43,6 +43,48 @@ public class MainActivity extends AppCompatActivity {
         store = new ProtokollStore(this);
         inhalt = findViewById(R.id.inhalt);
         Rand.anwenden(this, findViewById(R.id.kopf), findViewById(R.id.scroll));
+        com.google.android.material.appbar.MaterialToolbar tb = findViewById(R.id.toolbar);
+        tb.inflateMenu(R.menu.menu_main);
+        tb.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.menu_anleitung) {
+                oeffnen(Uri.parse(HOMEPAGE));
+                return true;
+            }
+            if (item.getItemId() == R.id.menu_ueber) {
+                ueber();
+                return true;
+            }
+            return false;
+        });
+    }
+
+    /** Anleitung und Datenschutz liegen auf der eigenen Homepage. */
+    static final String HOMEPAGE = "https://easyovertaken.oliver-dohrenbusch.de/";
+
+    private void oeffnen(Uri uri) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (android.content.ActivityNotFoundException e) {
+            Toast.makeText(this, uri.toString(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Version und Verweise, wie bei den anderen Apps. */
+    private void ueber() {
+        String version = "Version " + BuildConfig.VERSION_NAME + " (Build " + BuildConfig.VERSION_CODE + ")"
+                + (BuildConfig.DEBUG ? " – Testversion" : "");
+        androidx.appcompat.app.AlertDialog d = new MaterialAlertDialogBuilder(this)
+                .setTitle("easyOvertaken")
+                .setIcon(getApplicationInfo().icon)
+                .setMessage(version + "\n\nÜbergabe- und Abnahmeprotokolle für Mietflächen mit Fotos, Zählerständen, "
+                        + "Schlüsseln, Unterschriften und PDF-Bericht.\n\nPaket: " + getPackageName()
+                        + "\n\n© 2026 Marc-Oliver Dohrenbusch · Apache-Lizenz 2.0")
+                .setPositiveButton("Anleitung", (x, w) -> oeffnen(Uri.parse(HOMEPAGE)))
+                .setNeutralButton("Datenschutz", (x, w) -> oeffnen(Uri.parse(HOMEPAGE + "datenschutz/")))
+                .setNegativeButton("Schließen", null)
+                .show();
+        android.widget.TextView t = d.findViewById(android.R.id.message);
+        if (t != null) t.setTextIsSelectable(true);
     }
 
     @Override
