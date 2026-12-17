@@ -6,14 +6,33 @@
 # aktualisiert werden.
 
 $ErrorActionPreference = 'Stop'
-$keytool  = 'C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot\bin\keytool.exe'
+# keytool suchen: JAVA_HOME, PATH, Eclipse Adoptium (neueste Version), Android Studio
+function Finde-Keytool {
+    if ($env:JAVA_HOME) {
+        $k = Join-Path $env:JAVA_HOME 'bin\keytool.exe'
+        if (Test-Path $k) { return $k }
+    }
+    $cmd = Get-Command keytool.exe -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+    $orte = @("$env:ProgramFiles\Eclipse Adoptium", "$env:ProgramFiles\Java", "$env:ProgramFiles\Microsoft",
+              "$env:ProgramFiles\Android\Android Studio")
+    foreach ($o in $orte) {
+        if (-not (Test-Path $o)) { continue }
+        $k = Get-ChildItem -Path $o -Filter keytool.exe -Recurse -ErrorAction SilentlyContinue |
+             Sort-Object FullName -Descending | Select-Object -First 1
+        if ($k) { return $k.FullName }
+    }
+    return $null
+}
+$keytool  = Finde-Keytool
 $projekt  = Split-Path -Parent $PSScriptRoot
 # Alle Schluessel liegen zentral in HiDrive\Sync\Schluessel (Projekt liegt in HiDrive\Sync\Android\easyOvertaken)
 $ordner   = Join-Path (Split-Path -Parent (Split-Path -Parent $projekt)) 'Schluessel\easyOvertaken'
 $schluessel = Join-Path $ordner 'easyovertaken-release.jks'
 $eigenschaften = Join-Path $projekt 'keystore.properties'
 
-if (-not (Test-Path $keytool)) { throw "keytool nicht gefunden: $keytool" }
+if (-not $keytool) { throw 'keytool nicht gefunden. Bitte ein JDK installieren (z. B. Eclipse Adoptium) oder JAVA_HOME setzen.' }
+Write-Host "keytool: $keytool"
 if (Test-Path $schluessel) { throw "Es gibt bereits einen Schluessel: $schluessel  (nicht ueberschreiben!)" }
 New-Item -ItemType Directory -Force $ordner | Out-Null
 
