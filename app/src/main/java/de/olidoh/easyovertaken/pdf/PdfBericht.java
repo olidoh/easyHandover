@@ -313,6 +313,24 @@ public final class PdfBericht {
         }
     }
 
+    /** Fotos im PDF mit 150 dpi: scharf genug zum Ansehen und Drucken, PDF bleibt fuer den Mailversand klein. */
+    static final float FOTO_DPI = 150;
+    static final float UNTERSCHRIFT_DPI = 200;
+
+    /**
+     * Bild auf die Pixelzahl verkleinern, die es auf der Seite (w x h Punkte) bei der gewuenschten Aufloesung braucht.
+     * Das PDF speichert Bilder verlustfrei – ohne Verkleinerung wuerde jedes Foto mehrere MB gross.
+     * Das Original wird freigegeben, wenn eine Kopie entsteht.
+     */
+    static Bitmap passend(Bitmap b, float wPt, float hPt, float dpi) {
+        int zw = Math.max(1, Math.round(wPt * dpi / 72f));
+        int zh = Math.max(1, Math.round(hPt * dpi / 72f));
+        if (zw >= b.getWidth() || zh >= b.getHeight()) return b;
+        Bitmap k = Bitmap.createScaledBitmap(b, zw, zh, true);
+        if (k != b) b.recycle();
+        return k;
+    }
+
     private void fotoRaster(List<Foto> fotos) {
         if (fotos.isEmpty()) return;
         final int spalten = 3;
@@ -324,7 +342,7 @@ public final class PdfBericht {
             List<Bitmap> bilder = new ArrayList<>();
             float zeileH = 0;
             for (int i = 0; i < spalten && nr + i < fotos.size(); i++) {
-                Bitmap b = Bilder.laden(store.datei(p.id, fotos.get(nr + i).datei), 700);
+                Bitmap b = Bilder.laden(store.datei(p.id, fotos.get(nr + i).datei), 512);
                 bilder.add(b);
                 if (b != null) zeileH = Math.max(zeileH, Math.min(maxH, zw * b.getHeight() / (float) b.getWidth()));
             }
@@ -336,8 +354,9 @@ public final class PdfBericht {
                 if (b != null) {
                     float sc = Math.min(zw / b.getWidth(), maxH / b.getHeight());
                     float w = b.getWidth() * sc, h = b.getHeight() * sc;
-                    c.drawBitmap(b, null, new RectF(x, y, x + w, y + h), null);
-                    seitenBilder.add(b);
+                    Bitmap klein = passend(b, w, h, FOTO_DPI);
+                    c.drawBitmap(klein, null, new RectF(x, y, x + w, y + h), null);
+                    seitenBilder.add(klein);
                 }
                 zeichneText(fotos.get(nr + i).text, klein, x, y + zeileH + 2, zw);
             }
@@ -365,8 +384,9 @@ public final class PdfBericht {
                 if (b != null) {
                     float sc = Math.min(spaltenB / b.getWidth(), 56f / b.getHeight());
                     float w = b.getWidth() * sc, h = b.getHeight() * sc;
-                    c.drawBitmap(b, null, new RectF(x, bildUnten - h, x + w, bildUnten), null);
-                    seitenBilder.add(b);
+                    Bitmap klein = passend(b, w, h, UNTERSCHRIFT_DPI);
+                    c.drawBitmap(klein, null, new RectF(x, bildUnten - h, x + w, bildUnten), null);
+                    seitenBilder.add(klein);
                 }
             }
             Paint linie = new Paint(Paint.ANTI_ALIAS_FLAG);

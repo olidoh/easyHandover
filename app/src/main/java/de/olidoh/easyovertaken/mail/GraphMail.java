@@ -21,15 +21,13 @@ import okhttp3.Response;
 /**
  * Versand ueber Microsoft 365 / Exchange Online mit Microsoft Graph (OAuth, Recht Mail.Send).
  * Die Mail liegt danach in Outlook unter „Gesendete Elemente“.
- * Bis 3 MB Anhang ein einziger Aufruf (sendMail), groessere Anhaenge ueber Entwurf + Upload-Sitzung.
+ * Ein Aufruf (sendMail) mit Anhang bis 3 MB; nur Recht Mail.Send, kein Zugriff aufs Postfach.
  */
 public final class GraphMail {
     private static final String GRAPH = "https://graph.microsoft.com/v1.0/";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
     /** Grenze fuer Anhaenge im sendMail-Aufruf (Anfrage max. 4 MB, Base64 macht ein Drittel mehr). */
-    static final long DIREKT_MAX = 3L * 1024 * 1024;
-    /** Teilgroesse beim Hochladen grosser Anhaenge (Vielfaches von 320 KiB, unter 4 MB). */
-    private static final int TEIL = 320 * 1024 * 10;
+    public static final long DIREKT_MAX = 3L * 1024 * 1024;
 
     private static final OkHttpClient HTTP = new OkHttpClient.Builder()
             .connectTimeout(20, TimeUnit.SECONDS)
@@ -38,6 +36,15 @@ public final class GraphMail {
             .build();
 
     private final OAuthKonto konto;
+
+    /** Anhang zu gross fuer den direkten Versand ueber Microsoft 365. */
+    public static final class ZuGross extends IOException {
+        public ZuGross(long bytes) {
+            super(String.format(java.util.Locale.GERMANY,
+                    "Das PDF ist mit %.1f MB zu groß für den direkten Versand über Microsoft 365 (höchstens 3 MB). "
+                            + "Bitte über eine Mail-App senden.", bytes / 1048576.0));
+        }
+    }
 
     public GraphMail(OAuthKonto konto) {
         this.konto = konto;
@@ -69,16 +76,9 @@ public final class GraphMail {
                 post("me/sendMail", body.toString());
                 return;
             }
-            // Grosser Anhang: Entwurf anlegen, Anhang in Teilen hochladen, dann senden
-            String id = json(post("me/messages", nachricht(n).toString())).getString("id");
-            JSONObject item = new JSONObject().put("AttachmentItem", new JSONObject()
-                    .put("attachmentType", "file")
-                    .put("name", n.anhang.getName())
-                    .put("contentType", n.anhangTyp)
-                    .put("size", n.anhang.length()));
-            String upload = json(post("me/messages/" + id + "/attachments/createUploadSession", item.toString())).getString("uploadUrl");
-            hochladen(upload, n);
-            post("me/messages/" + id + "/send", "");
+            // Groessere Anhaenge gehen bei Microsoft nur ueber einen Entwurf im Postfach – dafuer waere das Recht
+            // Mail.ReadWrite noetig (Postfach lesen/aendern). Das fordert die App bewusst nicht an.
+            throw new ZuGross(n.anhang.length());
         } catch (JSONException e) {
             throw new IOException("Unerwartete Antwort von Microsoft: " + e.getMessage());
         }
@@ -92,33 +92,6 @@ public final class GraphMail {
                 .put("subject", n.betreff)
                 .put("body", new JSONObject().put("contentType", "Text").put("content", n.text))
                 .put("toRecipients", an);
-    }
-
-    private void hochladen(String url, Nachricht n) throws IOException {
-        long groesse = n.anhang.length();
-        byte[] puffer = new byte[TEIL];
-        try (InputStream in = new FileInputStream(n.anhang)) {
-            long start = 0;
-            while (start < groesse) {
-                int len = 0;
-                while (len < puffer.length) {
-                    int r = in.read(puffer, len, puffer.length - len);
-                    if (r < 0) break;
-                    len += r;
-                }
-                if (len == 0) break;
-                byte[] teil = len == puffer.length ? puffer : java.util.Arrays.copyOf(puffer, len);
-                // Die Upload-Adresse enthaelt ihre eigene Berechtigung: kein Authorization-Header
-                Request req = new Request.Builder().url(url)
-                        .header("Content-Range", "bytes " + start + "-" + (start + len - 1) + "/" + groesse)
-                        .put(RequestBody.create(teil, MediaType.get("application/octet-stream")))
-                        .build();
-                try (Response r = HTTP.newCall(req).execute()) {
-                    if (!r.isSuccessful()) throw fehler(r);
-                }
-                start += len;
-            }
-        }
     }
 
     private String get(String pfad) throws IOException {

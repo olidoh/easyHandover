@@ -9,8 +9,9 @@ Startseite › **E-Mail-Versand** legt fest, wie fertige Protokolle (PDF) versch
 | SMTP (andere Anbieter) | Server, Benutzer, Passwort | optional Kopie (BCC) an sich selbst |
 
 - **Microsoft:** eigene Anmeldung nur für den Versand (unabhängig von der Synchronisierung). Kein Passwort in der
-  App, nur ein Zugriffstoken. Versand über Microsoft Graph `me/sendMail`; Anhänge über 3 MB über Entwurf und
-  Upload-Sitzung.
+  App, nur ein Zugriffstoken. Versand über Microsoft Graph `me/sendMail` mit Anhang bis 3 MB
+  (größere Anhänge bräuchten `Mail.ReadWrite`, also Zugriff aufs Postfach – bewusst nicht angefordert; dann
+  bietet die App die Mail-App an). Fotos werden im PDF auf 150 dpi verkleinert, damit Protokolle meist darunter bleiben.
 - **SMTP:** immer verschlüsselt (SSL/TLS Port 465 oder STARTTLS Port 587, Zertifikat und Servername werden
   geprüft). Das Passwort wird mit dem Schlüssel im Android-Keystore verschlüsselt gespeichert. Gmail und
   Outlook.com verlangen ein App-Passwort.

@@ -433,6 +433,17 @@ public class ProtokollActivity extends AppCompatActivity {
             ueberApp(pdf);
             return;
         }
+        if (!MailVersand.passt(this, pdf)) {
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("PDF zu groß für den Direktversand")
+                    .setMessage(String.format(java.util.Locale.GERMANY,
+                            "Das Protokoll ist %.1f MB groß. Microsoft 365 nimmt beim direkten Versand höchstens 3 MB an. "
+                                    + "Über eine Mail-App (z. B. Outlook) senden?", pdf.length() / 1048576.0))
+                    .setPositiveButton("Mail-App öffnen", (d, w) -> ueberApp(pdf))
+                    .setNegativeButton("Abbrechen", null)
+                    .show();
+            return;
+        }
         if (an.isEmpty()) {
             new MaterialAlertDialogBuilder(this)
                     .setTitle("Keine Empfänger")

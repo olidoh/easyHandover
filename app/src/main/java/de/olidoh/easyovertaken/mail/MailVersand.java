@@ -29,6 +29,12 @@ public final class MailVersand {
         return "";
     }
 
+    /** Passt der Anhang auf den eingestellten direkten Weg? (Microsoft 365: hoechstens 3 MB) */
+    public static boolean passt(Context c, java.io.File anhang) {
+        return new MailEinstellungen(c).weg() != MailEinstellungen.Weg.MICROSOFT || anhang == null
+                || anhang.length() <= GraphMail.DIREKT_MAX;
+    }
+
     /** Senden. Nicht im UI-Thread aufrufen. */
     public static void senden(Context c, Nachricht n) throws IOException {
         if (n.an.isEmpty()) throw new IOException("Keine Empfänger angegeben.");
