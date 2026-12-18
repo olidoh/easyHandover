@@ -32,10 +32,16 @@ public class Protokoll {
     public String mieter = "";
 
     // Vertragsdaten
+    /** Name 1 der Mietpartei gem. Mietvertrag (JSON-Schluessel "kunde", frueher "Kunde"). */
     public String kunde = "";
-    public String bundesland = "";
-    public String stadt = "";
-    public String adresse = "";
+    /** Name 2 der Mietpartei gem. Mietvertrag. */
+    public String kunde2 = "";
+    // Neue Adresse der Mietpartei
+    public String neuStrasse = "";
+    public String neuPlz = "";
+    public String neuOrt = "";
+    /** Nur ausfuellen, wenn ausserhalb Deutschlands. */
+    public String neuLand = "";
     public String keyAccount = "";
     public String propertyManager = "";
     public String kpm = "";
@@ -76,6 +82,15 @@ public class Protokoll {
     public String titel() {
         String ort = !liegenschaft.isEmpty() ? liegenschaft : (!mieteinheit.isEmpty() ? mieteinheit : "ohne Adresse");
         return ort;
+    }
+
+    /** Neue Adresse der Mietpartei in einer Zeile, z. B. "Musterweg 1, 47259 Duisburg". */
+    public String neueAdresse() {
+        StringBuilder sb = new StringBuilder(neuStrasse.trim());
+        String ort = (neuPlz.trim() + " " + neuOrt.trim()).trim();
+        if (!ort.isEmpty()) sb.append(sb.length() > 0 ? ", " : "").append(ort);
+        if (!neuLand.trim().isEmpty()) sb.append(sb.length() > 0 ? ", " : "").append(neuLand.trim());
+        return sb.toString();
     }
 
     public int anzahlMaengel() {
@@ -164,9 +179,11 @@ public class Protokoll {
         J.put(o, "flaeche", flaeche);
         J.put(o, "mieter", mieter);
         J.put(o, "kunde", kunde);
-        J.put(o, "bundesland", bundesland);
-        J.put(o, "stadt", stadt);
-        J.put(o, "adresse", adresse);
+        J.put(o, "kunde2", kunde2);
+        J.put(o, "neuStrasse", neuStrasse);
+        J.put(o, "neuPlz", neuPlz);
+        J.put(o, "neuOrt", neuOrt);
+        J.put(o, "neuLand", neuLand);
         J.put(o, "keyAccount", keyAccount);
         J.put(o, "propertyManager", propertyManager);
         J.put(o, "kpm", kpm);
@@ -207,9 +224,14 @@ public class Protokoll {
         p.flaeche = J.s(o, "flaeche");
         p.mieter = J.s(o, "mieter");
         p.kunde = J.s(o, "kunde");
-        p.bundesland = J.s(o, "bundesland");
-        p.stadt = J.s(o, "stadt");
-        p.adresse = J.s(o, "adresse");
+        p.kunde2 = J.s(o, "kunde2");
+        p.neuStrasse = J.s(o, "neuStrasse");
+        p.neuPlz = J.s(o, "neuPlz");
+        p.neuOrt = J.s(o, "neuOrt");
+        p.neuLand = J.s(o, "neuLand");
+        // Aeltere Protokolle (bis 1.0.2): "Adresse (Kunde)" und "Stadt" uebernehmen, Bundesland entfaellt
+        if (p.neuStrasse.isEmpty()) p.neuStrasse = J.s(o, "adresse");
+        if (p.neuOrt.isEmpty()) p.neuOrt = J.s(o, "stadt");
         p.keyAccount = J.s(o, "keyAccount");
         p.propertyManager = J.s(o, "propertyManager");
         p.kpm = J.s(o, "kpm");

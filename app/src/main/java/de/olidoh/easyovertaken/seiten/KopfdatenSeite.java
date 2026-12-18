@@ -29,9 +29,6 @@ import de.olidoh.easyovertaken.util.Standort;
 
 public class KopfdatenSeite extends Seite {
     static final String[] ROLLEN = {"Vermieter", "Mieter", "Vertreter Vermieter", "Vertreter Mieter", "Hausverwaltung", "Makler", "Sachverständiger", "Zeuge"};
-    static final String[] BUNDESLAENDER = {"Baden-Württemberg", "Bayern", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hessen",
-            "Mecklenburg-Vorpommern", "Niedersachsen", "Nordrhein-Westfalen", "Rheinland-Pfalz", "Saarland", "Sachsen",
-            "Sachsen-Anhalt", "Schleswig-Holstein", "Thüringen"};
 
     public KopfdatenSeite(ProtokollActivity a) {
         super(a);
@@ -75,12 +72,19 @@ public class KopfdatenSeite extends Seite {
 
         // Vertragsdaten
         LinearLayout v = Ui.karte(seite, "Vertragsdaten");
-        Ui.feld(v, "Kunde", p.kunde, s -> { p.kunde = s; a.geaendert(); });
-        Ui.auswahl(v, "Bundesland", BUNDESLAENDER, p.bundesland, s -> { p.bundesland = s; a.geaendert(); });
-        Ui.feld(v, "Stadt", p.stadt, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, s -> { p.stadt = s; a.geaendert(); });
-        Ui.feld(v, "Adresse (Kunde)", p.adresse, s -> { p.adresse = s; a.geaendert(); });
+        int name = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS;
+        Ui.feld(v, "Name 1 Mietpartei gem. Mietvertrag", p.kunde, name, s -> { p.kunde = s; a.geaendert(); });
+        Ui.feld(v, "Name 2 Mietpartei gem. Mietvertrag", p.kunde2, name, s -> { p.kunde2 = s; a.geaendert(); });
         datumsFeld(v, "Beginn Mietverwaltungsvertrag", () -> p.mvBeginn, t -> p.mvBeginn = t);
         datumsFeld(v, "Ende Mietverwaltungsvertrag", () -> p.mvEnde, t -> p.mvEnde = t);
+
+        // Neue Adresse der Mietpartei
+        LinearLayout adr = Ui.karte(seite, "Adresse neu");
+        int postal = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_POSTAL_ADDRESS | InputType.TYPE_TEXT_FLAG_CAP_WORDS;
+        Ui.feld(adr, "Straße Hausnr.", p.neuStrasse, postal, s -> { p.neuStrasse = s; a.geaendert(); });
+        Ui.feld(adr, "PLZ", p.neuPlz, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS, s -> { p.neuPlz = s; a.geaendert(); });
+        Ui.feld(adr, "Ort", p.neuOrt, postal, s -> { p.neuOrt = s; a.geaendert(); });
+        Ui.feld(adr, "Land (falls außerhalb D)", p.neuLand, postal, s -> { p.neuLand = s; a.geaendert(); });
 
         // Teilnehmende
         LinearLayout t = Ui.karte(seite, "Teilnehmende");
@@ -165,8 +169,6 @@ public class KopfdatenSeite extends Seite {
                     return;
                 }
                 p.liegenschaft = e.adresse();
-                if (p.stadt.isEmpty() && !e.ort.isEmpty()) p.stadt = e.ort.replaceFirst("^\\d+\\s*", "");
-                if (p.bundesland.isEmpty()) p.bundesland = e.bundesland;
                 a.titelSetzen();
                 a.geaendert();
                 a.zeichnen(true);

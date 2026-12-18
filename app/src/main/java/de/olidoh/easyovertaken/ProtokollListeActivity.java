@@ -61,7 +61,7 @@ public class ProtokollListeActivity extends AppCompatActivity {
         LinearLayout kopf = Ui.vertikal(this, 8);
         int pd = Ui.dp(this, 12);
         kopf.setPadding(pd, pd, pd, 0);
-        TextInputEditText feld = Ui.feld(kopf, "Suchen: Adresse, Mieter, Kunde, Datum, Person …", suche,
+        TextInputEditText feld = Ui.feld(kopf, "Suchen: Adresse, Mieter, Mietpartei, Datum, Person …", suche,
                 InputType.TYPE_CLASS_TEXT, s -> {
                     suche = s;
                     zeigen();
@@ -149,7 +149,7 @@ public class ProtokollListeActivity extends AppCompatActivity {
         if (suche.isEmpty()) return true;
         StringBuilder sb = new StringBuilder();
         sb.append(p.liegenschaft).append(' ').append(p.mieteinheit).append(' ').append(p.mieter).append(' ')
-                .append(p.kunde).append(' ').append(p.stadt).append(' ').append(p.bundesland).append(' ')
+                .append(p.kunde).append(' ').append(p.kunde2).append(' ').append(p.neueAdresse()).append(' ')
                 .append(p.datum).append(' ').append(p.artText()).append(' ');
         for (Teilnehmer t : p.teilnehmer) sb.append(t.name).append(' ').append(t.email).append(' ');
         String text = sb.toString().toLowerCase(Locale.GERMANY);

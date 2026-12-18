@@ -123,7 +123,7 @@ public class MainActivity extends AppCompatActivity {
             Ui.kachel(inhalt, pr.istUebergabe() ? R.drawable.ic_key : R.drawable.ic_fact_check, pr.titel(), untertitel(pr), v -> oeffnen(pr.id));
         }
         if (!alle.isEmpty()) {
-            Ui.kachel(inhalt, R.drawable.ic_search, "Alle Protokolle (" + alle.size() + ")", "Suchen und filtern nach Adresse, Mieter, Kunde, Datum …",
+            Ui.kachel(inhalt, R.drawable.ic_search, "Alle Protokolle (" + alle.size() + ")", "Suchen und filtern nach Adresse, Mieter, Mietpartei, Datum …",
                     v -> startActivity(new Intent(this, ProtokollListeActivity.class)));
         }
 

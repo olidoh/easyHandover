@@ -106,10 +106,9 @@ public final class PdfBericht {
         zeile(kd, "Adresse / Lage der Mieteinheit", p.mieteinheit);
         zeile(kd, "Fläche", p.flaeche.isEmpty() ? "" : p.flaeche + " m²");
         zeile(kd, "Mieter", p.mieter);
-        zeile(kd, "Kunde", p.kunde);
-        zeile(kd, "Bundesland", p.bundesland);
-        zeile(kd, "Stadt", p.stadt);
-        zeile(kd, "Adresse (Kunde)", p.adresse);
+        zeile(kd, "Name 1 Mietpartei gem. Mietvertrag", p.kunde);
+        zeile(kd, "Name 2 Mietpartei gem. Mietvertrag", p.kunde2);
+        zeile(kd, "Adresse neu", p.neueAdresse());
         zeile(kd, "Beginn Mietverwaltungsvertrag", p.mvBeginn);
         zeile(kd, "Ende Mietverwaltungsvertrag", p.mvEnde);
         if (!p.vorlageDatum.isEmpty()) zeile(kd, "Grundlage", "Übergabeprotokoll vom " + p.vorlageDatum);
