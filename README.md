@@ -19,13 +19,16 @@ Alle Daten bleiben auf dem Gerät (`files/protokolle/<id>/`), keine Cloud-Anbind
 
 ## Bauen
 
-- JDK 17, Android SDK 36: `./gradlew assembleDebug` (Test-APK) bzw. `assembleRelease`.
+- JDK 17, Android SDK 36: `./gradlew assembleInternDebug` (Test-APK) bzw. `assembleInternRelease`.
 - Jeder Push baut über GitHub Actions (*Build*) eine Test-APK als Artefakt.
 - Veröffentlichung über Intune / Managed Google Play: siehe [docs/Veroeffentlichung.md](docs/Veroeffentlichung.md).
 
-## Paketname
+## Paketnamen
 
-`de.olidoh.easyovertaken` – private App in Managed Google Play (Intune), in der Play Console angelegt.
+| Variante | Paket |
+|---|---|
+| `intern` (Intune, Managed Google Play) | `de.olidoh.easyovertaken.intern` |
+| `store` (später öffentlich) | `de.olidoh.easyovertaken` |
 
 Anleitung und Datenschutz: <https://easyovertaken.oliver-dohrenbusch.de/> (Quelle in `pages/`).
 

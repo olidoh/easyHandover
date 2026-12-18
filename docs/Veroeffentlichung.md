@@ -20,11 +20,10 @@ Gleicher Ablauf wie bei easyTDD: nur über den Workflow `.github/workflows/relea
    | `KEY_PASSWORD` | Passwort aus keystore.properties |
    | `PLAY_SERVICE_ACCOUNT_JSON` | JSON des eigenen Google-Dienstkontos für easyOvertaken |
 
-4. **Erste Version von Hand in der Play Console anlegen** (wie easyTDD): *App erstellen* → Erweiterte Einstellungen ›
-   *Verwaltetes Google Play* → privat für die eigene Organisations-ID, APK hochladen. Paket `de.olidoh.easyovertaken`.
-   **Nicht** über das Intune-Fenster „Private Apps“ anlegen: solche Apps liegen in einem versteckten Entwicklerkonto,
-   die Play-API kann sie nicht aktualisieren (HTTP 403). Der Paketname `de.olidoh.easyovertaken.intern` ist dadurch
-   bereits belegt und wird nicht verwendet.
+4. **Erste Version von Hand** in Managed Google Play anlegen (private App, Paket
+   `de.olidoh.easyovertaken.intern`) – die Google-API kann eine App nicht neu anlegen, nur aktualisieren.
+   Eine im Intune-Fenster angelegte App erscheint erst nach einer Weile in der Play Console; danach dem
+   Dienstkonto unter *Nutzer und Berechtigungen › App hinzufügen* die Rechte für die App geben.
    Die signierte APK dafür liefert der Workflow mit `upload=false` als Artefakt.
 5. Dienstkonto in der Play Console mit Release-Rechten für die App einladen.
 

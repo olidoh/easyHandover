@@ -30,7 +30,7 @@ env:
   # App-IDs fuer die Synchronisierung (nicht geheim), GitHub › Settings › Variables
   MS_CLIENT_ID: ${{ vars.MS_CLIENT_ID }}
   DROPBOX_APP_KEY: ${{ vars.DROPBOX_APP_KEY }}
-  PACKAGE_NAME: de.olidoh.easyovertaken
+  PACKAGE_NAME: de.olidoh.easyovertaken.intern
   # SHA-256 des Release-Zertifikats (easyovertaken-release.jks, CN=easyOvertaken), Kleinbuchstaben ohne Doppelpunkte.
   # Einmalig nach dem Erstellen des Schluessels eintragen, danach NIE aendern.
   # Weicht der Build davon ab, bricht der Workflow ab: andere Signatur = kein Update moeglich.
@@ -109,12 +109,12 @@ jobs:
       - name: Release-APK bauen
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          ./gradlew --no-daemon assembleInternRelease
 
       - name: Paket, Version und Signatur pruefen
         id: apk
         run: |
-          apk=app/build/outputs/apk/release/app-release.apk
+          apk=app/build/outputs/apk/intern/release/app-intern-release.apk
           test -f "$apk" || { echo "::error::APK nicht gefunden"; exit 1; }
           bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$bt/apksigner" verify --print-certs "$apk" > certs.txt
@@ -130,7 +130,7 @@ jobs:
           echo "$badging"
           echo "$badging" | grep -q "package: name='$PACKAGE_NAME'" || { echo "::error::Falscher Paketname"; exit 1; }
           echo "$badging" | grep -q "versionCode='${{ steps.ver.outputs.code }}'" || { echo "::error::versionCode im APK passt nicht"; exit 1; }
-          ziel="easyOvertaken-${{ steps.ver.outputs.name }}.apk"
+          ziel="easyOvertaken-intern-${{ steps.ver.outputs.name }}.apk"
           cp "$apk" "$ziel"
           echo "file=$ziel" >> "$GITHUB_OUTPUT"
           echo "Signatur OK ($ist)"

@@ -56,7 +56,20 @@ android {
         }
     }
 
-     buildTypes {
+    // "intern": eigene Organisation ueber Intune (Managed Google Play, private App)
+    // "store": spaetere oeffentliche Veroeffentlichung
+    flavorDimensions = ['vertrieb']
+    productFlavors {
+        intern {
+            dimension 'vertrieb'
+            applicationIdSuffix '.intern'
+        }
+        store {
+            dimension 'vertrieb'
+        }
+    }
+
+    buildTypes {
         release {
             if (signingFile.exists()) signingConfig signingConfigs.release
             minifyEnabled false
