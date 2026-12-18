@@ -21,8 +21,8 @@ android {
         minSdk 26
         targetSdk 36
         // versionCode bei JEDER Veroeffentlichung erhoehen (tools/version_erhoehen.py)
-        versionCode 2
-        versionName '1.0.1'
+        versionCode 3
+        versionName '1.0.2'
 
         // Anmeldung bei Microsoft (SharePoint, OneDrive) und Dropbox per AppAuth, Umleitungs-URI de.olidoh.easyovertaken://auth
         manifestPlaceholders = [appAuthRedirectScheme: 'de.olidoh.easyovertaken']
@@ -56,20 +56,7 @@ android {
         }
     }
 
-    // "intern": eigene Organisation ueber Intune (Managed Google Play, private App)
-    // "store": spaetere oeffentliche Veroeffentlichung
-    flavorDimensions = ['vertrieb']
-    productFlavors {
-        intern {
-            dimension 'vertrieb'
-            applicationIdSuffix '.intern'
-        }
-        store {
-            dimension 'vertrieb'
-        }
-    }
-
-    buildTypes {
+     buildTypes {
         release {
             if (signingFile.exists()) signingConfig signingConfigs.release
             minifyEnabled false
