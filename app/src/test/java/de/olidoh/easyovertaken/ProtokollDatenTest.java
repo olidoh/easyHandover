@@ -6,11 +6,13 @@ import org.json.JSONObject;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
 
 import de.olidoh.easyovertaken.model.Protokoll;
 
 /** Kopfdaten: Mietparteien und neue Adresse, Uebernahme aelterer Protokolle. */
 @RunWith(RobolectricTestRunner.class)
+@Config(sdk = 35)
 public class ProtokollDatenTest {
 
     @Test
