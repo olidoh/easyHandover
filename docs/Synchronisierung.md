@@ -30,7 +30,8 @@ WebDAV-Passwörter werden mit einem Schlüssel im Android-Keystore verschlüssel
 
 ## Einmalig: App-IDs (sonst „noch nicht freigeschaltet“)
 
-Die IDs sind nicht geheim. Sie kommen als **GitHub-Variablen** (Repo › Settings › Secrets and variables ›
+Die IDs sind nicht geheim. **Microsoft ist erledigt:** Registrierung „easyOvertaken“ im Mandanten oliver-dohrenbusch.de,
+Anwendungs-ID `516f1bf0-7959-4bc3-8fe2-4a7102beb7b7`, steht fest in `gradle.properties`. Sie kommen als **GitHub-Variablen** (Repo › Settings › Secrets and variables ›
 Actions › *Variables*) in den Build: `MS_CLIENT_ID` und `DROPBOX_APP_KEY`. Lokal genügt ein Eintrag in
 `~/.gradle/gradle.properties` oder `-PMS_CLIENT_ID=…`.
 

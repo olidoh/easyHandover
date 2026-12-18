@@ -120,6 +120,9 @@ public class MailActivity extends AppCompatActivity {
             });
             b.setEnabled(!beschaeftigt);
             k.addView(b, Ui.breit());
+            Ui.hinweis(k, "Meldet Microsoft „Administratorgenehmigung erforderlich“, muss die IT Ihres Unternehmens der App einmal zustimmen. "
+                    + "Den Link dafür können Sie hier weitergeben.");
+            k.addView(Ui.knopfText(this, "Zustimmungslink für die IT teilen", v -> zustimmungTeilen()));
             return;
         }
         Ui.hinweis(k, "Angemeldet" + (e.msKonto().isEmpty() ? "" : " als " + e.msKonto()) + ". Protokolle werden direkt gesendet "
@@ -137,6 +140,23 @@ public class MailActivity extends AppCompatActivity {
         });
         ab.setEnabled(!beschaeftigt);
         k.addView(ab);
+    }
+
+    /** Link, mit dem ein Administrator eines beliebigen Mandanten der App einmal fuer alle Benutzer zustimmt. */
+    static String zustimmungslink() {
+        return "https://login.microsoftonline.com/organizations/adminconsent?client_id=" + BuildConfig.MS_CLIENT_ID;
+    }
+
+    private void zustimmungTeilen() {
+        Intent i = new Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_SUBJECT, "Zustimmung für die App easyOvertaken (Microsoft 365)")
+                .putExtra(Intent.EXTRA_TEXT, "Hallo,\n\nbitte erteilen Sie der App easyOvertaken einmal die Administratorzustimmung für unseren "
+                        + "Microsoft-365-Mandanten (Anmeldung als globaler Administrator oder Administrator für Cloudanwendungen):\n\n"
+                        + zustimmungslink() + "\n\nDie App benötigt nur delegierte Rechte (im Namen des angemeldeten Benutzers): "
+                        + "E-Mails senden (Mail.Send) und optional Dateien in SharePoint/OneDrive für die Synchronisierung.\n"
+                        + "Weitere Informationen: https://easyovertaken.oliver-dohrenbusch.de/#it\n\nVielen Dank");
+        startActivity(Intent.createChooser(i, "Zustimmungslink teilen"));
     }
 
     private void anmeldungFertig(Intent data) {
