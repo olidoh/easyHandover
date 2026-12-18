@@ -57,6 +57,11 @@
             android:windowSoftInputMode="stateHidden|adjustResize" />
 
         <activity
+            android:name=".MailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <activity
             android:name=".UnterschriftActivity"
             android:exported="false"
             android:screenOrientation="landscape" />

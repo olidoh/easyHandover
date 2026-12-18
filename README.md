@@ -12,7 +12,7 @@ Einzelhandelsflächen, Stellplätze …) – im Stil von easyTDD.
 - **Räume:** Raumart aus der Liste oder frei, je Bauteil *i.O. / Mangel / n.v.*, Mangelbeschreibung und Fotos.
 - **Zähler** mit Nummer, Stand, Einheit und Foto; **Schlüssel** mit Anzahl und Fotos.
 - **Abschluss:** Zusammenfassung, Vereinbarungen, Unterschriften mit Zeitpunkt, PDF-Vorschau,
-  Versand per E-Mail an alle Teilnehmenden.
+  Versand per E-Mail an alle Teilnehmenden – über eine Mail-App, direkt über Microsoft 365 / Exchange (OAuth) oder per SMTP (siehe `docs/E-Mail.md`).
 - **Sicherung** aller Protokolle und Fotos als ZIP und Wiederherstellung.
 
 Alle Daten bleiben auf dem Gerät (`files/protokolle/<id>/`), keine Cloud-Anbindung.

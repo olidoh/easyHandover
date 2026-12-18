@@ -42,7 +42,8 @@ Actions › *Variables*) in den Build: `MS_CLIENT_ID` und `DROPBOX_APP_KEY`. Lok
 3. **Authentifizierung → Plattform hinzufügen → Mobil- und Desktopanwendungen**,
    benutzerdefinierte Umleitungs-URI: `de.olidoh.easyovertaken://auth`
 4. **API-Berechtigungen → Microsoft Graph → Delegiert:** `User.Read`, `Files.ReadWrite.AppFolder` (OneDrive),
-   `Files.ReadWrite.All` und `Sites.ReadWrite.All` (SharePoint) → **Administratorzustimmung erteilen**.
+   `Files.ReadWrite.All` und `Sites.ReadWrite.All` (SharePoint), `Mail.Send` (E-Mail-Versand, siehe `E-Mail.md`)
+   → **Administratorzustimmung erteilen**.
 5. Die **Anwendungs-ID (Client)** als Variable `MS_CLIENT_ID` eintragen.
 
 Wer was in SharePoint sehen darf, regeln wie bei easyTDD die Berechtigungen der Site bzw. Bibliothek.

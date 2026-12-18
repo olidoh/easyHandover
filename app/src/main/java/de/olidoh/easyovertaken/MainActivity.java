@@ -129,6 +129,8 @@ public class MainActivity extends AppCompatActivity {
 
         Ui.abschnitt(inhalt, "Daten und Sicherung");
         Ui.kachel(inhalt, R.drawable.ic_cloud_sync, "Synchronisierung", syncText(), v -> startActivity(new Intent(this, SyncActivity.class)));
+        Ui.kachel(inhalt, R.drawable.ic_send, "E-Mail-Versand", new de.olidoh.easyovertaken.mail.MailEinstellungen(this).beschreibung(),
+                v -> startActivity(new Intent(this, MailActivity.class)));
         Ui.kachel(inhalt, R.drawable.ic_backup, "Protokolle und Fotos sichern", "ZIP-Datei erstellen und speichern oder teilen (z. B. OneDrive)", v -> sichern());
         Ui.kachel(inhalt, R.drawable.ic_restore, "Sicherung wiederherstellen", "ZIP-Datei auswählen und einspielen", v ->
                 sicherungWaehlen.launch(new String[]{"application/zip", "application/octet-stream", "application/x-zip-compressed"}));

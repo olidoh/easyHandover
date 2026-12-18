@@ -31,6 +31,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import de.olidoh.easyovertaken.mail.MailVersand;
+import de.olidoh.easyovertaken.mail.Nachricht;
 import de.olidoh.easyovertaken.model.Protokoll;
 import de.olidoh.easyovertaken.model.ProtokollStore;
 import de.olidoh.easyovertaken.model.Teilnehmer;
@@ -415,15 +417,77 @@ public class ProtokollActivity extends AppCompatActivity {
         return l;
     }
 
+    private String betreff() {
+        return "Protokoll " + p.artText() + " – " + p.titel() + " – " + p.datum;
+    }
+
+    private String mailText() {
+        return "Guten Tag,\n\nanbei das " + p.artText() + "protokoll für " + p.titel()
+                + (p.mieteinheit.isEmpty() ? "" : ", " + p.mieteinheit) + " vom " + p.datum + ".\n\nMit freundlichen Grüßen";
+    }
+
+    /** Direkt senden (Microsoft 365 / SMTP), wenn eingerichtet und Empfaenger bekannt; sonst ueber eine Mail-App. */
     private void senden(File pdf) {
+        List<String> an = empfaenger();
+        if (!MailVersand.direkt(this)) {
+            ueberApp(pdf);
+            return;
+        }
+        if (an.isEmpty()) {
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("Keine Empfänger")
+                    .setMessage("Bei den Teilnehmenden oder unter „Weitere Empfänger“ ist keine E-Mail-Adresse eingetragen. "
+                            + "Über eine Mail-App senden und Empfänger dort eingeben?")
+                    .setPositiveButton("Mail-App öffnen", (d, w) -> ueberApp(pdf))
+                    .setNegativeButton("Abbrechen", null)
+                    .show();
+            return;
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Protokoll senden?")
+                .setMessage("An: " + String.join(", ", an) + "\nVon: " + MailVersand.absender(this) + "\nAnhang: " + pdf.getName())
+                .setPositiveButton("Senden", (d, w) -> direktSenden(pdf, an))
+                .setNeutralButton("Mail-App", (d, w) -> ueberApp(pdf))
+                .setNegativeButton("Abbrechen", null)
+                .show();
+    }
+
+    private void direktSenden(File pdf, List<String> an) {
+        Toast.makeText(this, "Protokoll wird gesendet …", Toast.LENGTH_SHORT).show();
+        Nachricht n = new Nachricht(an, betreff(), mailText(), pdf);
+        final String[] fehler = new String[1];
+        Bilder.imHintergrund(() -> {
+            try {
+                MailVersand.senden(getApplicationContext(), n);
+            } catch (Exception e) {
+                fehler[0] = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+            }
+        }, () -> {
+            if (isFinishing() || isDestroyed()) {
+                if (fehler[0] == null) Toast.makeText(getApplicationContext(), "Protokoll gesendet", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (fehler[0] == null) {
+                Toast.makeText(this, "Protokoll gesendet an " + String.join(", ", an), Toast.LENGTH_LONG).show();
+                return;
+            }
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("Senden fehlgeschlagen")
+                    .setMessage(fehler[0])
+                    .setPositiveButton("Über Mail-App senden", (d, w) -> ueberApp(pdf))
+                    .setNeutralButton("Erneut versuchen", (d, w) -> direktSenden(pdf, an))
+                    .setNegativeButton("Schließen", null)
+                    .show();
+        });
+    }
+
+    private void ueberApp(File pdf) {
         Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".provider", pdf);
-        String betreff = "Protokoll " + p.artText() + " – " + p.titel() + " – " + p.datum;
         Intent i = new Intent(Intent.ACTION_SEND)
                 .setType("application/pdf")
                 .putExtra(Intent.EXTRA_EMAIL, empfaenger().toArray(new String[0]))
-                .putExtra(Intent.EXTRA_SUBJECT, betreff)
-                .putExtra(Intent.EXTRA_TEXT, "Guten Tag,\n\nanbei das " + p.artText() + "protokoll für " + p.titel()
-                        + (p.mieteinheit.isEmpty() ? "" : ", " + p.mieteinheit) + " vom " + p.datum + ".\n\nMit freundlichen Grüßen")
+                .putExtra(Intent.EXTRA_SUBJECT, betreff())
+                .putExtra(Intent.EXTRA_TEXT, mailText())
                 .putExtra(Intent.EXTRA_STREAM, uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         startActivity(Intent.createChooser(i, "Protokoll senden"));

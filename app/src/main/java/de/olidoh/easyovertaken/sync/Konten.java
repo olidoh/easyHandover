@@ -125,7 +125,7 @@ public final class Konten {
         return gen.generateKey();
     }
 
-    private static String verschluesseln(String text) throws Exception {
+    public static String verschluesseln(String text) throws Exception {
         Cipher c = Cipher.getInstance(TRANSFORMATION);
         c.init(Cipher.ENCRYPT_MODE, schluessel());
         byte[] iv = c.getIV();
@@ -136,7 +136,7 @@ public final class Konten {
         return Base64.encodeToString(all, Base64.NO_WRAP);
     }
 
-    private static String entschluesseln(String wert) throws Exception {
+    public static String entschluesseln(String wert) throws Exception {
         byte[] d = Base64.decode(wert, Base64.NO_WRAP);
         Cipher c = Cipher.getInstance(TRANSFORMATION);
         c.init(Cipher.DECRYPT_MODE, schluessel(), new GCMParameterSpec(128, d, 0, 12));
