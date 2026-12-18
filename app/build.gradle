@@ -69,6 +69,13 @@ android {
         }
     }
 
+    packaging {
+        resources {
+            // JavaMail und Activation bringen dieselben Lizenzdateien mit
+            excludes += ['META-INF/NOTICE.md', 'META-INF/LICENSE.md']
+        }
+    }
+
     buildTypes {
         release {
             if (signingFile.exists()) signingConfig signingConfigs.release
