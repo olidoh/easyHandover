@@ -21,8 +21,8 @@ android {
         minSdk 26
         targetSdk 36
         // versionCode bei JEDER Veroeffentlichung erhoehen (tools/version_erhoehen.py)
-        versionCode 4
-        versionName '1.0.3'
+        versionCode 5
+        versionName '1.0.4'
 
         // Anmeldung bei Microsoft (SharePoint, OneDrive) und Dropbox per AppAuth, Umleitungs-URI de.olidoh.easyovertaken://auth
         manifestPlaceholders = [appAuthRedirectScheme: 'de.olidoh.easyovertaken']

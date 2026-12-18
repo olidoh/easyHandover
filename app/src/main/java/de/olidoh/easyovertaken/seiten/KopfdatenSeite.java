@@ -75,6 +75,7 @@ public class KopfdatenSeite extends Seite {
         int name = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS;
         Ui.feld(v, "Name 1 Mietpartei gem. Mietvertrag", p.kunde, name, s -> { p.kunde = s; a.geaendert(); });
         Ui.feld(v, "Name 2 Mietpartei gem. Mietvertrag", p.kunde2, name, s -> { p.kunde2 = s; a.geaendert(); });
+        Ui.feld(v, "Name 3 Mietpartei gem. Mietvertrag", p.kunde3, name, s -> { p.kunde3 = s; a.geaendert(); });
         datumsFeld(v, "Beginn Mietverwaltungsvertrag", () -> p.mvBeginn, t -> p.mvBeginn = t);
         datumsFeld(v, "Ende Mietverwaltungsvertrag", () -> p.mvEnde, t -> p.mvEnde = t);
 

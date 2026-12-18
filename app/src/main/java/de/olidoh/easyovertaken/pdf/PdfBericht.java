@@ -108,6 +108,7 @@ public final class PdfBericht {
         zeile(kd, "Mieter", p.mieter);
         zeile(kd, "Name 1 Mietpartei gem. Mietvertrag", p.kunde);
         zeile(kd, "Name 2 Mietpartei gem. Mietvertrag", p.kunde2);
+        zeile(kd, "Name 3 Mietpartei gem. Mietvertrag", p.kunde3);
         zeile(kd, "Adresse neu", p.neueAdresse());
         zeile(kd, "Beginn Mietverwaltungsvertrag", p.mvBeginn);
         zeile(kd, "Ende Mietverwaltungsvertrag", p.mvEnde);

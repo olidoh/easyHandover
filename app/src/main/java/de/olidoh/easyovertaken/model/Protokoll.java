@@ -36,6 +36,8 @@ public class Protokoll {
     public String kunde = "";
     /** Name 2 der Mietpartei gem. Mietvertrag. */
     public String kunde2 = "";
+    /** Name 3 der Mietpartei gem. Mietvertrag (optional). */
+    public String kunde3 = "";
     // Neue Adresse der Mietpartei
     public String neuStrasse = "";
     public String neuPlz = "";
@@ -180,6 +182,7 @@ public class Protokoll {
         J.put(o, "mieter", mieter);
         J.put(o, "kunde", kunde);
         J.put(o, "kunde2", kunde2);
+        J.put(o, "kunde3", kunde3);
         J.put(o, "neuStrasse", neuStrasse);
         J.put(o, "neuPlz", neuPlz);
         J.put(o, "neuOrt", neuOrt);
@@ -225,6 +228,7 @@ public class Protokoll {
         p.mieter = J.s(o, "mieter");
         p.kunde = J.s(o, "kunde");
         p.kunde2 = J.s(o, "kunde2");
+        p.kunde3 = J.s(o, "kunde3");
         p.neuStrasse = J.s(o, "neuStrasse");
         p.neuPlz = J.s(o, "neuPlz");
         p.neuOrt = J.s(o, "neuOrt");

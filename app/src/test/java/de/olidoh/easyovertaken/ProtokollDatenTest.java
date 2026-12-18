@@ -34,12 +34,14 @@ public class ProtokollDatenTest {
         Protokoll p = new Protokoll();
         p.kunde = "Anna Muster";
         p.kunde2 = "Bert Muster";
+        p.kunde3 = "Clara Muster";
         p.neuStrasse = "Hauptstr. 5";
         p.neuPlz = "6020";
         p.neuOrt = "Innsbruck";
         p.neuLand = "Österreich";
         Protokoll q = Protokoll.fromJson(p.toJson());
         assertEquals("Bert Muster", q.kunde2);
+        assertEquals("Clara Muster", q.kunde3);
         assertEquals("Hauptstr. 5, 6020 Innsbruck, Österreich", q.neueAdresse());
     }
 }

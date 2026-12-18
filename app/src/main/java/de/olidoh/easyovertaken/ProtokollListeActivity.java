@@ -149,7 +149,7 @@ public class ProtokollListeActivity extends AppCompatActivity {
         if (suche.isEmpty()) return true;
         StringBuilder sb = new StringBuilder();
         sb.append(p.liegenschaft).append(' ').append(p.mieteinheit).append(' ').append(p.mieter).append(' ')
-                .append(p.kunde).append(' ').append(p.kunde2).append(' ').append(p.neueAdresse()).append(' ')
+                .append(p.kunde).append(' ').append(p.kunde2).append(' ').append(p.kunde3).append(' ').append(p.neueAdresse()).append(' ')
                 .append(p.datum).append(' ').append(p.artText()).append(' ');
         for (Teilnehmer t : p.teilnehmer) sb.append(t.name).append(' ').append(t.email).append(' ');
         String text = sb.toString().toLowerCase(Locale.GERMANY);
