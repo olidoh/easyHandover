@@ -1,0 +1,33 @@
+# Bildschirmfotos der echten Oberflaeche (Robolectric, echte Grafik) erzeugen und im Zweig "bildschirmfotos" ablegen.
+name: Bildschirmfotos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Bildschirmfotos erzeugen
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon testInternDebugUnitTest --tests "*BildschirmfotoTest" -Pbildschirmfotos
+      - name: Im Zweig bildschirmfotos ablegen
+        run: |
+          ls -la bildschirmfotos
+          mkdir /tmp/f && cp bildschirmfotos/*.png /tmp/f/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan bildschirmfotos
+          git rm -rq --cached . && git clean -fdxq -e gradlew
+          rm -rf ./* .github 2>/dev/null || true
+          cp /tmp/f/*.png .
+          git add *.png
+          git commit -qm "Bildschirmfotos $(date +%Y-%m-%d) aus ${GITHUB_SHA::7}"
+          git push -f origin bildschirmfotos

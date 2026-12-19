@@ -34,6 +34,11 @@ android {
 
     testOptions {
         unitTests.includeAndroidResources = true
+        unitTests.all {
+            // Bildschirmfotos fuer Anleitung/Store: ./gradlew testInternDebugUnitTest -Pbildschirmfotos
+            systemProperty 'bildschirmfotos', project.hasProperty('bildschirmfotos') ? 'ja' : 'nein'
+            systemProperty 'bildschirmfotos.ziel', "${rootDir}/bildschirmfotos"
+        }
     }
 
     buildFeatures {
