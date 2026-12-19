@@ -33,6 +33,16 @@ code{font-size:.9em;background:var(--flaeche);padding:1px 5px;border-radius:4px;
 .adresse{background:var(--flaeche);border:1px solid var(--linie);border-radius:6px;padding:12px 16px}
 footer{border-top:1px solid var(--linie);color:var(--grau);font-size:.9rem;padding:18px 0 30px}
 footer a{color:var(--grau)}
+.abschnitt{display:grid;grid-template-columns:1fr 230px;gap:26px;align-items:start}
+.abschnitt.links{grid-template-columns:230px 1fr}
+.abschnitt.links figure{order:-1}
+figure{margin:18px 0 0}
+figure img{width:100%;height:auto;display:block;border-radius:22px;border:6px solid #222;box-shadow:0 6px 20px rgba(0,0,0,.18);background:#fff}
+figcaption{font-size:.85rem;color:var(--grau);text-align:center;margin-top:8px}
+.galerie{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.galerie figure{flex:0 0 170px;margin:0;scroll-snap-align:start}
+.galerie img{border-width:4px;border-radius:16px}
+@media (max-width:680px){.abschnitt,.abschnitt.links{grid-template-columns:1fr}.abschnitt figure{max-width:260px;margin:12px auto 0}.abschnitt.links figure{order:0}}
 </style>
 </head>
 <body>
@@ -51,32 +61,55 @@ footer a{color:var(--grau)}
 <li>Keine Werbung, kein Tracking, kein eigener Server.</li>
 </ul></div>
 
+<div class="galerie" aria-label="Bildschirmfotos">
+<figure><img src="bilder/01_start.jpg" alt="Startseite von easyHandover" loading="lazy" width="540" height="1171"><figcaption>Startseite</figcaption></figure>
+<figure><img src="bilder/03_raeume.jpg" alt="Räume mit Zustand je Bauteil" loading="lazy" width="540" height="1171"><figcaption>Räume</figcaption></figure>
+<figure><img src="bilder/04_zaehler.jpg" alt="Zählerstände" loading="lazy" width="540" height="1171"><figcaption>Zähler</figcaption></figure>
+<figure><img src="bilder/06_abschluss.jpg" alt="Abschluss mit Unterschriften" loading="lazy" width="540" height="1171"><figcaption>Abschluss</figcaption></figure>
+<figure><img src="bilder/07_liste.jpg" alt="Liste aller Protokolle mit Suche" loading="lazy" width="540" height="1171"><figcaption>Alle Protokolle</figcaption></figure>
+</div>
+
+<div class="abschnitt"><div>
 <h2>Neues Protokoll</h2>
 <p>Auf der Startseite wählen Sie <strong>Übergabe</strong> oder <strong>Abnahme</strong>. Mit <strong>Aus Übergabe abnehmen</strong> wählen Sie eine frühere Übergabe aus: Die Abnahme übernimmt Objekt, Teilnehmende, Räume, Zähler und Schlüssel. Zustände, Zählerstände und Schlüsselanzahl der Übergabe stehen dann als „Bei Übergabe“ daneben und im Bericht – so ist der Vorher-Nachher-Vergleich sofort sichtbar.</p>
 <p>Unter <strong>Alle Protokolle</strong> finden Sie jedes Protokoll über die Suche (Adresse, Mieter, Mietpartei, Datum, Personen) und die Filter Übergaben, Abnahmen, Entwürfe und Abgeschlossen.</p>
+</div><figure><img src="bilder/01_start.jpg" alt="Startseite: Übergabe, Abnahme, Aus Übergabe abnehmen, zuletzt bearbeitete Protokolle" loading="lazy" width="540" height="1171"><figcaption>Startseite</figcaption></figure></div>
 
 <h2>Die Reiter eines Protokolls</h2>
+<div class="abschnitt links"><div>
 <h3>Kopfdaten</h3>
 <p>Art des Protokolls, Datum, Adresse der Liegenschaft (auf Wunsch über <em>Adresse vom Standort übernehmen</em>), Lage der Mieteinheit, Fläche und Mieter. Darunter die Vertragsdaten (Name 1 bis 3 der Mietpartei gem. Mietvertrag, Beginn und Ende des Mietverwaltungsvertrags), die <strong>Adresse neu</strong> der Mietpartei (Straße Hausnr., PLZ, Ort, Land falls außerhalb Deutschlands) und die <strong>Teilnehmenden</strong> mit Rolle, Name und E-Mail-Adresse.</p>
+</div><figure><img src="bilder/02_kopfdaten.jpg" alt="Reiter Kopfdaten" loading="lazy" width="540" height="1171"><figcaption>Kopfdaten</figcaption></figure></div>
+<div class="abschnitt"><div>
 <h3>Räume</h3>
-<p>Oben wechseln Sie zwischen den Räumen oder legen einen neuen an. Die Raumart wählen Sie aus der Liste oder tippen sie frei ein. Für jedes Bauteil tippen Sie <strong>i.O.</strong> (in Ordnung), <strong>Mangel</strong> oder <strong>n.v.</strong> (nicht vorhanden). Bei einem Mangel erscheinen ein Feld für die Beschreibung und der Knopf für Fotos. <em>Rest i.O.</em> setzt alle noch offenen Bauteile auf „in Ordnung“. Bauteile lange drücken, um sie umzubenennen oder zu entfernen.</p>
+<p>Oben wechseln Sie zwischen den Räumen oder legen einen neuen an. Die Raumart wählen Sie aus der Liste oder tippen sie frei ein. Für jedes Bauteil tippen Sie <strong>i.O.</strong> (in Ordnung), <strong>Mangel</strong> oder <strong>n.v.</strong> (nicht vorhanden). Bei einem Mangel erscheinen ein Feld für die Beschreibung und der Knopf für Fotos. <em>Rest i.O.</em> setzt alle noch offenen Bauteile auf „in Ordnung“. Bauteile lange drücken, um sie umzubenennen oder zu entfernen. Ein kleines Warndreieck mit Zahl an einem Raum zeigt, wie viele Bauteile dort als Mangel markiert sind.</p>
+</div><figure><img src="bilder/03_raeume.jpg" alt="Reiter Räume mit i.O., Mangel und n.v. je Bauteil" loading="lazy" width="540" height="1171"><figcaption>Räume</figcaption></figure></div>
+<div class="abschnitt links"><div>
 <h3>Zähler</h3>
-<p>Strom, Wasser, Gas, Wärme und weitere Zähler mit Zählernummer, Stand und Foto.</p>
+<p>Strom, Wasser, Gas, Wärme und weitere Zähler mit Zählernummer, Stand und Foto. Die Einheit (kWh, m³) ergänzt die App passend zur Zählerart.</p>
+</div><figure><img src="bilder/04_zaehler.jpg" alt="Reiter Zähler" loading="lazy" width="540" height="1171"><figcaption>Zähler</figcaption></figure></div>
+<div class="abschnitt"><div>
 <h3>Schlüssel</h3>
 <p>Schlüssel mit Bezeichnung, Nummer bzw. Schließanlage und Anzahl, dazu Fotos der übergebenen Schlüssel.</p>
+</div><figure><img src="bilder/05_schluessel.jpg" alt="Reiter Schlüssel" loading="lazy" width="540" height="1171"><figcaption>Schlüssel</figcaption></figure></div>
+<div class="abschnitt links"><div>
 <h3>Abschluss</h3>
-<p>Zusammenfassung, Vereinbarungen (zum Beispiel Fristen zur Mängelbeseitigung), die <strong>Unterschriften</strong> aller Teilnehmenden – Datum und Uhrzeit werden dabei automatisch erfasst – und der Versand. <em>Protokoll abschließen &amp; senden</em> erzeugt das PDF und öffnet Ihre Mail-App mit allen Empfängern. Abgeschlossene Protokolle lassen sich erst nach <em>Wieder öffnen</em> ändern.</p>
+<p>Zusammenfassung, Vereinbarungen (zum Beispiel Fristen zur Mängelbeseitigung), die <strong>Unterschriften</strong> aller Teilnehmenden – Datum und Uhrzeit werden dabei automatisch erfasst – und der Versand. <em>Protokoll abschließen &amp; senden</em> erzeugt das PDF und verschickt es an alle Teilnehmenden – je nach Einstellung über Ihre Mail-App oder direkt (siehe E-Mail-Versand). Abgeschlossene Protokolle lassen sich erst nach <em>Wieder öffnen</em> ändern.</p>
+</div><figure><img src="bilder/06_abschluss.jpg" alt="Reiter Abschluss mit Zusammenfassung und Unterschriften" loading="lazy" width="540" height="1171"><figcaption>Abschluss</figcaption></figure></div>
 
 <h2>PDF-Bericht</h2>
 <p>Das Symbol oben rechts im Protokoll zeigt jederzeit eine PDF-Vorschau. Der Bericht enthält Objektdaten, Teilnehmende, alle Räume mit Zustand und Mängeln, Fotos, Zählerstände, Schlüssel, Vereinbarungen und die Unterschriften.</p>
 
+<div class="abschnitt"><div>
 <h2>E-Mail-Versand</h2>
-<p>Unter <strong>E-Mail-Versand</strong> auf der Startseite legen Sie fest, wie Protokolle verschickt werden: über eine <strong>Mail-App</strong> auf dem Gerät (Standard), direkt über <strong>Microsoft 365 / Exchange</strong> oder direkt per <strong>SMTP</strong> bei einem anderen Mailanbieter. Bei Microsoft melden Sie sich sicher mit Ihrem Konto an (OAuth) – das Passwort bleibt bei Microsoft, gesendete Protokolle finden Sie in Outlook unter „Gesendete Elemente“. Für SMTP tragen Sie Server, Port, Verschlüsselung, Benutzername und Passwort ein; das Passwort wird verschlüsselt auf dem Gerät gespeichert. Mit <em>Testmail an mich senden</em> prüfen Sie die Einrichtung. Vor jedem direkten Versand zeigt die App Empfänger und Absender zur Bestätigung; klappt der Versand nicht, können Sie über eine Mail-App senden.</p>
+<p>Unter <strong>E-Mail-Versand</strong> auf der Startseite legen Sie fest, wie Protokolle verschickt werden: über eine <strong>Mail-App</strong> auf dem Gerät (Standard), direkt über <strong>Microsoft 365 / Exchange</strong> oder direkt per <strong>SMTP</strong> bei einem anderen Mailanbieter. Bei Microsoft melden Sie sich sicher mit Ihrem Konto an (OAuth) – das Passwort bleibt bei Microsoft, gesendete Protokolle finden Sie in Outlook unter „Gesendete Elemente“. Für SMTP tragen Sie Server, Port, Verschlüsselung, Benutzername und Passwort ein; das Passwort wird verschlüsselt auf dem Gerät gespeichert. Mit <em>Testmail an mich senden</em> prüfen Sie die Einrichtung. Vor jedem direkten Versand zeigt die App Empfänger und Absender zur Bestätigung; klappt der Versand nicht, können Sie über eine Mail-App senden. Über Microsoft 365 gehen Anhänge bis 3 MB direkt hinaus; Fotos werden im PDF dafür passend verkleinert. Größere Berichte sendet die App über Ihre Mail-App.</p>
+</div><figure><img src="bilder/08_mail.jpg" alt="Einstellung E-Mail-Versand" loading="lazy" width="540" height="1171"><figcaption>E-Mail-Versand</figcaption></figure></div>
 
 <h2 id="it">Für IT-Administratoren (Microsoft 365)</h2>
 <p>Für den direkten Versand über Microsoft 365 und die Synchronisierung mit SharePoint/OneDrive meldet sich easyHandover über die Microsoft Identity Platform an (OAuth 2.0 mit PKCE, mehrinstanzenfähige App, Anwendungs-ID <code>516f1bf0-7959-4bc3-8fe2-4a7102beb7b7</code>). Die App fordert nur <strong>delegierte</strong> Berechtigungen an, sie handelt also immer im Namen des angemeldeten Benutzers: <code>Mail.Send</code>, <code>User.Read</code>, <code>openid</code>, <code>profile</code>, <code>offline_access</code> sowie für die Synchronisierung <code>Files.ReadWrite.All</code>, <code>Sites.ReadWrite.All</code> bzw. <code>Files.ReadWrite.AppFolder</code>. Es gibt kein Client-Geheimnis und keine Anwendungsberechtigungen.</p>
 <p>Dürfen Benutzer in Ihrem Mandanten Apps nicht selbst zustimmen, erteilen Sie die Zustimmung einmal für alle Benutzer über diesen Link (Anmeldung als globaler Administrator oder Administrator für Cloudanwendungen):<br><a href="https://login.microsoftonline.com/organizations/adminconsent?client_id=516f1bf0-7959-4bc3-8fe2-4a7102beb7b7">https://login.microsoftonline.com/organizations/adminconsent?client_id=516f1bf0-7959-4bc3-8fe2-4a7102beb7b7</a></p>
 
+<div class="abschnitt links"><div>
 <h2>Synchronisierung</h2>
 <p>Unter <strong>Synchronisierung</strong> auf der Startseite verbinden Sie die App mit <strong>SharePoint</strong>, <strong>OneDrive</strong>, <strong>Dropbox</strong>, <strong>Nextcloud</strong> oder einem <strong>Synology NAS</strong>. Alle Protokolle mit Fotos und Unterschriften werden dann zwischen Ihren Geräten abgeglichen, abgeschlossene Protokolle liegen zusätzlich als PDF im Ordner <code>Berichte</code>. Bei SharePoint regeln die Berechtigungen der Site, wer die Protokolle sehen darf.</p>
 <ul>
@@ -84,6 +117,7 @@ footer a{color:var(--grau)}
 <li><strong>Synology:</strong> Paket „WebDAV Server“ mit HTTPS (Port 5006), Adresse samt freigegebenem Ordner, z. B. <code>nas.example.de:5006/home</code>.</li>
 <li><strong>SharePoint:</strong> Adresse der Site und Name der Dokumentbibliothek, Anmeldung mit dem Arbeitskonto.</li>
 </ul>
+</div><figure><img src="bilder/09_sync.jpg" alt="Synchronisierung mit SharePoint, OneDrive, Dropbox, Nextcloud oder Synology" loading="lazy" width="540" height="1171"><figcaption>Synchronisierung</figcaption></figure></div>
 
 <h2>Sichern und Übertragen</h2>
 <p>Ohne Synchronisierung sichern Sie alle Protokolle samt Fotos unter <strong>Protokolle und Fotos sichern</strong> als ZIP-Datei und spielen sie auf einem anderen Gerät mit <strong>Sicherung wiederherstellen</strong> wieder ein.</p>
