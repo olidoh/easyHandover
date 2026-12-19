@@ -59,7 +59,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /** Anleitung und Datenschutz liegen auf der eigenen Homepage. */
-    static final String HOMEPAGE = "https://easyovertaken.oliver-dohrenbusch.de/";
+    static final String HOMEPAGE = "https://easyhandover.oliver-dohrenbusch.de/";
 
     private void oeffnen(Uri uri) {
         try {
@@ -74,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
         String version = "Version " + BuildConfig.VERSION_NAME + " (Build " + BuildConfig.VERSION_CODE + ")"
                 + (BuildConfig.DEBUG ? " – Testversion" : "");
         androidx.appcompat.app.AlertDialog d = new MaterialAlertDialogBuilder(this)
-                .setTitle("easyOvertaken")
+                .setTitle("easyHandover")
                 .setIcon(getApplicationInfo().icon)
                 .setMessage(version + "\n\nÜbergabe- und Abnahmeprotokolle für Mietflächen mit Fotos, Zählerständen, "
                         + "Schlüsseln, Unterschriften und PDF-Bericht.\n\nPaket: " + getPackageName()

@@ -13,7 +13,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 
 /**
- * Microsoft Graph: SharePoint-Dokumentbibliothek (Ordner easyOvertaken) oder der App-Ordner in OneDrive.
+ * Microsoft Graph: SharePoint-Dokumentbibliothek (Ordner easyHandover) oder der App-Ordner in OneDrive.
  * Dateien ueber 4 MB werden in Teilen hochgeladen.
  */
 public final class GraphSpeicher implements Speicher {
@@ -21,7 +21,7 @@ public final class GraphSpeicher implements Speicher {
     private static final int TEIL = 320 * 1024 * 10;
 
     private final OAuthKonto konto;
-    /** z. B. "drives/&lt;id&gt;/root:/easyOvertaken" oder "me/drive/special/approot" */
+    /** z. B. "drives/&lt;id&gt;/root:/easyHandover" oder "me/drive/special/approot" */
     private final String wurzel;
     private final String name;
 
@@ -31,8 +31,8 @@ public final class GraphSpeicher implements Speicher {
         this.name = name;
     }
 
-    public static GraphSpeicher sharePoint(OAuthKonto konto, String driveId) {
-        return new GraphSpeicher(konto, "drives/" + driveId + "/root:/easyOvertaken", "SharePoint");
+    public static GraphSpeicher sharePoint(OAuthKonto konto, String driveId, String ordner) {
+        return new GraphSpeicher(konto, "drives/" + driveId + "/root:/" + Netz.pfad(ordner), "SharePoint");
     }
 
     public static GraphSpeicher oneDrive(OAuthKonto konto) {
@@ -40,7 +40,7 @@ public final class GraphSpeicher implements Speicher {
     }
 
     private String element(String pfad) {
-        // approot:/pfad: bzw. root:/easyOvertaken/pfad:
+        // approot:/pfad: bzw. root:/easyHandover/pfad:
         if (wurzel.endsWith("approot")) return GRAPH + wurzel + ":/" + Netz.pfad(pfad) + ":";
         return GRAPH + wurzel + "/" + Netz.pfad(pfad) + ":";
     }

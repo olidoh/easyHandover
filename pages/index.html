@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>easyOvertaken – Anleitung</title>
-<meta name="description" content="easyOvertaken – Android-App für Übergabe- und Abnahmeprotokolle von Mietflächen mit Fotos, Zählerständen, Schlüsseln, Unterschriften und PDF-Bericht.">
+<title>easyHandover – Anleitung</title>
+<meta name="description" content="easyHandover – Android-App für Übergabe- und Abnahmeprotokolle von Mietflächen mit Fotos, Zählerständen, Schlüsseln, Unterschriften und PDF-Bericht.">
 <style>
 :root{--akzent:#960019;--akzent-hell:#f7e6e9;--text:#1f1f1f;--grau:#5f5f5f;--linie:#e3e3e3;--flaeche:#fafafa}
 @media (prefers-color-scheme:dark){:root{--akzent:#e06a7d;--akzent-hell:#3a1a20;--text:#ececec;--grau:#b0b0b0;--linie:#383838;--flaeche:#1b1b1b}body{background:#121212}}
@@ -37,9 +37,9 @@ footer a{color:var(--grau)}
 </head>
 <body>
 <header><div class="inner">
-<h1>easyOvertaken</h1>
+<h1>easyHandover</h1>
 <p>Übergabe und Abnahme von Mietflächen – protokollieren, unterschreiben, als PDF versenden</p>
-<nav><a href="./" class="aktiv">Anleitung</a><a href="datenschutz/">Datenschutz</a><a href="https://github.com/olidoh/easyovertaken">Quellcode auf GitHub</a></nav>
+<nav><a href="./" class="aktiv">Anleitung</a><a href="datenschutz/">Datenschutz</a><a href="https://github.com/olidoh/easyHandover">Quellcode auf GitHub</a></nav>
 </div></header>
 <main>
 
@@ -74,7 +74,7 @@ footer a{color:var(--grau)}
 <p>Unter <strong>E-Mail-Versand</strong> auf der Startseite legen Sie fest, wie Protokolle verschickt werden: über eine <strong>Mail-App</strong> auf dem Gerät (Standard), direkt über <strong>Microsoft 365 / Exchange</strong> oder direkt per <strong>SMTP</strong> bei einem anderen Mailanbieter. Bei Microsoft melden Sie sich sicher mit Ihrem Konto an (OAuth) – das Passwort bleibt bei Microsoft, gesendete Protokolle finden Sie in Outlook unter „Gesendete Elemente“. Für SMTP tragen Sie Server, Port, Verschlüsselung, Benutzername und Passwort ein; das Passwort wird verschlüsselt auf dem Gerät gespeichert. Mit <em>Testmail an mich senden</em> prüfen Sie die Einrichtung. Vor jedem direkten Versand zeigt die App Empfänger und Absender zur Bestätigung; klappt der Versand nicht, können Sie über eine Mail-App senden.</p>
 
 <h2 id="it">Für IT-Administratoren (Microsoft 365)</h2>
-<p>Für den direkten Versand über Microsoft 365 und die Synchronisierung mit SharePoint/OneDrive meldet sich easyOvertaken über die Microsoft Identity Platform an (OAuth 2.0 mit PKCE, mehrinstanzenfähige App, Anwendungs-ID <code>516f1bf0-7959-4bc3-8fe2-4a7102beb7b7</code>). Die App fordert nur <strong>delegierte</strong> Berechtigungen an, sie handelt also immer im Namen des angemeldeten Benutzers: <code>Mail.Send</code>, <code>User.Read</code>, <code>openid</code>, <code>profile</code>, <code>offline_access</code> sowie für die Synchronisierung <code>Files.ReadWrite.All</code>, <code>Sites.ReadWrite.All</code> bzw. <code>Files.ReadWrite.AppFolder</code>. Es gibt kein Client-Geheimnis und keine Anwendungsberechtigungen.</p>
+<p>Für den direkten Versand über Microsoft 365 und die Synchronisierung mit SharePoint/OneDrive meldet sich easyHandover über die Microsoft Identity Platform an (OAuth 2.0 mit PKCE, mehrinstanzenfähige App, Anwendungs-ID <code>516f1bf0-7959-4bc3-8fe2-4a7102beb7b7</code>). Die App fordert nur <strong>delegierte</strong> Berechtigungen an, sie handelt also immer im Namen des angemeldeten Benutzers: <code>Mail.Send</code>, <code>User.Read</code>, <code>openid</code>, <code>profile</code>, <code>offline_access</code> sowie für die Synchronisierung <code>Files.ReadWrite.All</code>, <code>Sites.ReadWrite.All</code> bzw. <code>Files.ReadWrite.AppFolder</code>. Es gibt kein Client-Geheimnis und keine Anwendungsberechtigungen.</p>
 <p>Dürfen Benutzer in Ihrem Mandanten Apps nicht selbst zustimmen, erteilen Sie die Zustimmung einmal für alle Benutzer über diesen Link (Anmeldung als globaler Administrator oder Administrator für Cloudanwendungen):<br><a href="https://login.microsoftonline.com/organizations/adminconsent?client_id=516f1bf0-7959-4bc3-8fe2-4a7102beb7b7">https://login.microsoftonline.com/organizations/adminconsent?client_id=516f1bf0-7959-4bc3-8fe2-4a7102beb7b7</a></p>
 
 <h2>Synchronisierung</h2>
@@ -90,7 +90,7 @@ footer a{color:var(--grau)}
 
 </main>
 <footer><div class="inner">
-© 2026 Marc-Oliver Dohrenbusch · Quellcode unter der <a href="https://github.com/olidoh/easyovertaken/blob/main/LICENSE">Apache-Lizenz 2.0</a> ·
+© 2026 Marc-Oliver Dohrenbusch · Quellcode unter der <a href="https://github.com/olidoh/easyHandover/blob/main/LICENSE">Apache-Lizenz 2.0</a> ·
 <a href="https://oliver-dohrenbusch.de/impressum.html">Impressum</a> · <a href="https://oliver-dohrenbusch.de">oliver-dohrenbusch.de</a> · <a class="em" href="#" data-k="114.118.117.123.104.114.123.71.118.115.112.125.108.121.52.107.118.111.121.108.117.105.124.122.106.111.53.107.108" data-t="Kontakt">Kontakt</a>
 </div></footer>
 <script>

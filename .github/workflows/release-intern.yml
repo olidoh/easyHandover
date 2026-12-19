@@ -1,4 +1,4 @@
-# easyOvertaken intern: bauen, Signatur pruefen, zu Managed Google Play hochladen, APK als GitHub-Release ablegen.
+# easyHandover intern: bauen, Signatur pruefen, zu Managed Google Play hochladen, APK als GitHub-Release ablegen.
 # Ausloesen: Actions > "Run workflow" auf main (auch per API, so macht es Claude) oder Tag "v<versionName>" pushen.
 # Beim Lauf ueber "Run workflow" mit Upload auf production legt der Workflow Tag und GitHub-Release selbst an.
 # Ablauf und Regeln: docs/Veroeffentlichung.md
@@ -130,7 +130,7 @@ jobs:
           echo "$badging"
           echo "$badging" | grep -q "package: name='$PACKAGE_NAME'" || { echo "::error::Falscher Paketname"; exit 1; }
           echo "$badging" | grep -q "versionCode='${{ steps.ver.outputs.code }}'" || { echo "::error::versionCode im APK passt nicht"; exit 1; }
-          ziel="easyOvertaken-intern-${{ steps.ver.outputs.name }}.apk"
+          ziel="easyHandover-intern-${{ steps.ver.outputs.name }}.apk"
           cp "$apk" "$ziel"
           echo "file=$ziel" >> "$GITHUB_OUTPUT"
           echo "Signatur OK ($ist)"
@@ -163,7 +163,7 @@ jobs:
         run: |
           gh release create "v${{ steps.ver.outputs.name }}" "${{ steps.apk.outputs.file }}" \
             --target "$GITHUB_SHA" \
-            --title "easyOvertaken intern ${{ steps.ver.outputs.name }} (${{ steps.ver.outputs.code }})" \
+            --title "easyHandover intern ${{ steps.ver.outputs.name }} (${{ steps.ver.outputs.code }})" \
             --notes "Signatur SHA-256: $EXPECTED_CERT_SHA256 – identisch mit der Version aus Managed Google Play."
 
       - name: Aufraeumen

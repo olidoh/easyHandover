@@ -9,6 +9,6 @@
         app:showAsAction="always" />
     <item
         android:id="@+id/menu_ueber"
-        android:title="Über easyOvertaken"
+        android:title="Über easyHandover"
         app:showAsAction="never" />
 </menu>

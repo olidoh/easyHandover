@@ -1,7 +1,7 @@
 <resources>
 
-    <!-- easyOvertaken-Design (wie easyTDD) auf Basis von Material 3 (hell/dunkel automatisch nach Systemeinstellung) -->
-    <style name="Theme.EasyOvertaken" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- easyHandover-Design (wie easyTDD) auf Basis von Material 3 (hell/dunkel automatisch nach Systemeinstellung) -->
+    <style name="Theme.EasyHandover" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/tdd_primary</item>
         <item name="colorOnPrimary">@color/tdd_onPrimary</item>
         <item name="colorPrimaryContainer">@color/tdd_primaryContainer</item>
@@ -42,7 +42,7 @@
 
 
     <!-- Kopfleiste in easyTDD-Rot -->
-    <style name="ThemeOverlay.EasyOvertaken.AppBar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+    <style name="ThemeOverlay.EasyHandover.AppBar" parent="ThemeOverlay.Material3.Dark.ActionBar">
         <item name="colorOnSurface">@color/tdd_onAppBar</item>
         <item name="colorOnSurfaceVariant">@color/tdd_onAppBar</item>
         <item name="colorControlNormal">@color/tdd_onAppBar</item>
@@ -50,17 +50,17 @@
         <item name="android:textColorSecondary">@color/tdd_onAppBar</item>
     </style>
 
-    <style name="TextAppearance.EasyOvertaken.ActionTitle" parent="TextAppearance.Material3.TitleMedium">
+    <style name="TextAppearance.EasyHandover.ActionTitle" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
-    <style name="TextAppearance.EasyOvertaken.ActionSubtitle" parent="TextAppearance.Material3.BodyMedium">
+    <style name="TextAppearance.EasyHandover.ActionSubtitle" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
-    <style name="TextAppearance.EasyOvertaken.Overline" parent="TextAppearance.Material3.LabelLarge">
+    <style name="TextAppearance.EasyHandover.Overline" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
-    <style name="TextAppearance.EasyOvertaken.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+    <style name="TextAppearance.EasyHandover.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
