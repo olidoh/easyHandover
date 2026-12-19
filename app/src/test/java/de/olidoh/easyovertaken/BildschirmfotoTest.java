@@ -56,6 +56,9 @@ public class BildschirmfotoTest {
 
     private void foto(Activity a, String name) throws Exception {
         ShadowLooper.idleMainLooper();
+        // Vorschaubilder werden im Hintergrund geladen
+        Thread.sleep(1500);
+        ShadowLooper.idleMainLooper();
         View v = a.getWindow().getDecorView();
         int w = 1233, h = 2673; // 411 x 891 dp bei xxhdpi (3x)
         v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
@@ -95,6 +98,19 @@ public class BildschirmfotoTest {
         }
     }
 
+    /** Musterfoto (mit tools/musterfotos_erzeugen.py gezeichnet, keine echten Fotos) ins Protokoll legen. */
+    private static String musterfoto(ProtokollStore store, Protokoll p, String name) throws Exception {
+        File f = store.datei(p.id, name);
+        f.getParentFile().mkdirs();
+        try (java.io.InputStream in = BildschirmfotoTest.class.getResourceAsStream("/musterfotos/" + name);
+             FileOutputStream o = new FileOutputStream(f)) {
+            byte[] b = new byte[8192];
+            int r;
+            while ((r = in.read(b)) > 0) o.write(b, 0, r);
+        }
+        return name;
+    }
+
     private static Protokoll beispiel(ProtokollStore store) throws Exception {
         Protokoll p = Protokoll.neu(Protokoll.UEBERGABE);
         p.liegenschaft = "Musterweg 12, 47051 Duisburg";
@@ -116,6 +132,7 @@ public class BildschirmfotoTest {
         for (Bauteil b : wz.bauteile) b.zustand = Zustand.OK;
         wz.bauteile.get(1).zustand = Zustand.MANGEL;
         wz.bauteile.get(1).bemerkung = "Dübellöcher neben dem Fenster";
+        wz.bauteile.get(1).fotos.add(musterfoto(store, p, "wand_duebel.jpg"));
         Raum k = Raum.neu();
         k.raumart = "Küche";
         for (Bauteil b : k.bauteile) b.zustand = Zustand.OK;
@@ -123,12 +140,14 @@ public class BildschirmfotoTest {
         Raum bad = Raum.neu();
         bad.raumart = "Bad";
         for (Bauteil b : bad.bauteile) b.zustand = Zustand.OK;
-        bad.bauteile.get(0).zustand = Zustand.MANGEL;
-        bad.bauteile.get(0).bemerkung = "Fliese am Waschbecken gesprungen";
+        bad.bauteile.get(1).zustand = Zustand.MANGEL;
+        bad.bauteile.get(1).bemerkung = "Fliese am Waschbecken gesprungen";
+        bad.bauteile.get(1).fotos.add(musterfoto(store, p, "fliese_riss.jpg"));
         p.raeume.add(bad);
 
         p.zaehler.get(0).nummer = "1ESY1160123456";
         p.zaehler.get(0).stand = "12.345,6";
+        p.zaehler.get(0).fotos.add(musterfoto(store, p, "stromzaehler.jpg"));
         p.zaehler.get(1).nummer = "W-778812";
         p.zaehler.get(1).stand = "312,48";
         Zaehler wae = new Zaehler("Wärme");
@@ -145,6 +164,7 @@ public class BildschirmfotoTest {
         s2.anzahl = 2;
         p.schluessel.add(s1);
         p.schluessel.add(s2);
+        p.schluesselFotos.add(musterfoto(store, p, "schluessel.jpg"));
         store.speichern(p);
         return p;
     }
@@ -169,6 +189,14 @@ public class BildschirmfotoTest {
         String[] namen = {"02_kopfdaten", "03_raeume", "04_zaehler", "05_schluessel"};
         for (int t = 0; t < 4; t++) {
             tabs.getTabAt(t).select();
+            if (t == 3) {
+                // Schluessel: etwas nach unten, damit die Schluesselfotos zu sehen sind
+                ShadowLooper.idleMainLooper();
+                View sc = a.findViewById(R.id.scroll);
+                foto(a, "tmp");
+                sc.scrollTo(0, (int) (230 * a.getResources().getDisplayMetrics().density));
+                new File(ziel, "tmp.png").delete();
+            }
             foto(a, namen[t]);
         }
 
