@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/aktion_pdf"
+        android:icon="@drawable/ic_pdf"
+        android:title="@string/pdf_vorschau"
+        app:iconTint="@color/tdd_onAppBar"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/aktion_loeschen"
+        android:icon="@drawable/ic_delete"
+        android:title="@string/protokoll_loeschen"
+        app:iconTint="@color/tdd_onAppBar"
+        app:showAsAction="always" />
+</menu>

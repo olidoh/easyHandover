@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Material-3-Farbschema "easyTDD-Rot" (hell) -->
+    <color name="tdd_primary">#960019</color>
+    <color name="tdd_onPrimary">#FFFFFF</color>
+    <color name="tdd_primaryContainer">#FFDAD8</color>
+    <color name="tdd_onPrimaryContainer">#40000A</color>
+    <color name="tdd_secondary">#775654</color>
+    <color name="tdd_onSecondary">#FFFFFF</color>
+    <color name="tdd_secondaryContainer">#FFDAD8</color>
+    <color name="tdd_onSecondaryContainer">#2C1514</color>
+    <color name="tdd_tertiary">#735B2E</color>
+    <color name="tdd_onTertiary">#FFFFFF</color>
+    <color name="tdd_tertiaryContainer">#FFDEA9</color>
+    <color name="tdd_onTertiaryContainer">#271900</color>
+    <color name="tdd_error">#BA1A1A</color>
+    <color name="tdd_onError">#FFFFFF</color>
+    <color name="tdd_errorContainer">#FFDAD6</color>
+    <color name="tdd_onErrorContainer">#410002</color>
+    <color name="tdd_background">#FFF8F7</color>
+    <color name="tdd_onBackground">#231918</color>
+    <color name="tdd_surface">#FFF8F7</color>
+    <color name="tdd_onSurface">#231918</color>
+    <color name="tdd_surfaceVariant">#F5DDDB</color>
+    <color name="tdd_onSurfaceVariant">#534342</color>
+    <color name="tdd_outline">#857371</color>
+    <color name="tdd_outlineVariant">#D8C2BF</color>
+    <color name="tdd_surfaceContainerLowest">#FFFFFF</color>
+    <color name="tdd_surfaceContainerLow">#FFF0EF</color>
+    <color name="tdd_surfaceContainer">#FCEAE8</color>
+    <color name="tdd_surfaceContainerHigh">#F6E4E2</color>
+    <color name="tdd_surfaceContainerHighest">#F0DEDD</color>
+    <color name="tdd_inverseSurface">#392E2D</color>
+    <color name="tdd_inverseOnSurface">#FFEDEB</color>
+    <color name="tdd_inversePrimary">#FFB3B0</color>
+
+    <!-- Kopfleiste: in beiden Modi easyTDD-Rot mit weisser Schrift -->
+    <color name="tdd_appBar">#960019</color>
+    <color name="tdd_onAppBar">#FFFFFF</color>
+</resources>
