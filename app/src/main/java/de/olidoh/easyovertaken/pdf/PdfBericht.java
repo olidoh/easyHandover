@@ -180,8 +180,21 @@ public final class PdfBericht {
         for (String f : p.schluesselFotos) sf.add(new Foto(f, "Schlüssel"));
         fotoRaster(sf);
 
+        int nr = 6;
+        if (!p.freitext.trim().isEmpty()) {
+            String t = p.freitextUeberschrift.trim().isEmpty() ? "Hinweise" : p.freitextUeberschrift.trim();
+            ueberschrift(nr++ + "  " + t);
+            // absatzweise, damit lange Texte sauber auf die naechste Seite umbrechen
+            for (String absatz : p.freitext.trim().split("\n")) {
+                String a = absatz.isEmpty() ? " " : absatz;
+                platz(Math.min(layout(a, text, INNEN).getHeight(), H - 2 * RAND - 20));
+                y = zeichneText(a, text, RAND, y, INNEN);
+            }
+            y += 8;
+        }
+
         if (!p.sonstiges.isEmpty() || !p.sonstigesFotos.isEmpty()) {
-            ueberschrift("6  Sonstiges / Vereinbarungen");
+            ueberschrift(nr + "  Sonstiges / Vereinbarungen");
             if (!p.sonstiges.isEmpty()) {
                 platz(30);
                 y = zeichneText(p.sonstiges, text, RAND, y, INNEN) + 8;

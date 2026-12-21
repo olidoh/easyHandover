@@ -56,6 +56,9 @@ public class Protokoll {
     public List<Zaehler> zaehler = new ArrayList<>();
     public List<Schluessel> schluessel = new ArrayList<>();
     public List<String> schluesselFotos = new ArrayList<>();
+    /** Freier Text im Bericht nach den Schluesseln (Eingabe unter Kopfdaten, als Textbaustein speicherbar). */
+    public String freitextUeberschrift = "";
+    public String freitext = "";
     public String sonstiges = "";
     public List<String> sonstigesFotos = new ArrayList<>();
     /** Weitere E-Mail-Empfaenger, durch Komma oder Semikolon getrennt. */
@@ -206,6 +209,8 @@ public class Protokoll {
         for (Schluessel x : schluessel) s.put(x.toJson());
         J.put(o, "schluessel", s);
         J.put(o, "schluesselFotos", J.array(schluesselFotos));
+        J.put(o, "freitextUeberschrift", freitextUeberschrift);
+        J.put(o, "freitext", freitext);
         J.put(o, "sonstiges", sonstiges);
         J.put(o, "sonstigesFotos", J.array(sonstigesFotos));
         J.put(o, "weitereEmpfaenger", weitereEmpfaenger);
@@ -251,6 +256,8 @@ public class Protokoll {
         a = o.optJSONArray("schluessel");
         if (a != null) for (int i = 0; i < a.length(); i++) p.schluessel.add(Schluessel.fromJson(a.optJSONObject(i)));
         p.schluesselFotos = J.strings(o, "schluesselFotos");
+        p.freitextUeberschrift = J.s(o, "freitextUeberschrift");
+        p.freitext = J.s(o, "freitext");
         p.sonstiges = J.s(o, "sonstiges");
         p.sonstigesFotos = J.strings(o, "sonstigesFotos");
         p.weitereEmpfaenger = J.s(o, "weitereEmpfaenger");

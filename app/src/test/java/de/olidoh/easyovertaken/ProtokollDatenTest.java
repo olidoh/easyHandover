@@ -35,6 +35,8 @@ public class ProtokollDatenTest {
         p.kunde = "Anna Muster";
         p.kunde2 = "Bert Muster";
         p.kunde3 = "Clara Muster";
+        p.freitextUeberschrift = "Hausordnung";
+        p.freitext = "Ruhezeiten 22–6 Uhr.\nTreppenhaus im Wechsel reinigen.";
         p.neuStrasse = "Hauptstr. 5";
         p.neuPlz = "6020";
         p.neuOrt = "Innsbruck";
@@ -42,6 +44,8 @@ public class ProtokollDatenTest {
         Protokoll q = Protokoll.fromJson(p.toJson());
         assertEquals("Bert Muster", q.kunde2);
         assertEquals("Clara Muster", q.kunde3);
+        assertEquals("Hausordnung", q.freitextUeberschrift);
+        assertEquals("Ruhezeiten 22–6 Uhr.\nTreppenhaus im Wechsel reinigen.", q.freitext);
         assertEquals("Hauptstr. 5, 6020 Innsbruck, Österreich", q.neueAdresse());
     }
 }
