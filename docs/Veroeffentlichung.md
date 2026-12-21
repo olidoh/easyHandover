@@ -40,3 +40,16 @@ Gleicher Ablauf wie bei easyTDD: nur über den Workflow `.github/workflows/relea
 2. Commit „Version 1.0.1 (2)“, Push auf `main`
 3. Workflow starten: GitHub › Actions › *Release intern* › **Run workflow**
    (oder per API: `.../actions/workflows/release-intern.yml/dispatches` mit `inputs[upload]=true`, `inputs[track]=production`)
+
+
+## Store-Eintrag
+
+Titel, Texte (de-DE, en-US), Symbol, Vorstellungsgrafik und Screenshots liegen in `play/` (Aufbau wie bei easyTDD,
+Grenzen siehe `tools/play_store_eintrag.py`). Ändern, pushen, dann:
+
+```
+gh api -X POST repos/olidoh/easyHandover/actions/workflows/store-eintrag.yml/dispatches -f ref=main -f 'inputs[hochladen]=true'
+```
+
+Ohne `hochladen=true` wird nur geprüft. Intune übernimmt Name und Symbol beim nächsten „Synchron.“ im Managed-Google-Play-Fenster.
+Screenshots entstehen mit dem Workflow `bildschirmfotos.yml` (auf höchstens 2:1 zugeschnitten).

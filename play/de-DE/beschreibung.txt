@@ -1,0 +1,25 @@
+easyHandover erstellt Übergabe- und Abnahmeprotokolle für Mietflächen – Wohnungen, Büros, Hallen und Lager – direkt vor Ort auf dem Smartphone.
+
+PROTOKOLL IN FÜNF SCHRITTEN
+• Kopfdaten: Liegenschaft, Mieteinheit, Fläche, Mietparteien gem. Mietvertrag, neue Adresse und alle Teilnehmenden mit E-Mail.
+• Räume: Zustand je Bauteil mit „i.O.“, „Mangel“ oder „n.v.“, Bemerkungen und Fotos. Mängel werden je Raum gezählt.
+• Zähler: Strom, Wasser, Gas, Wärme und weitere – mit Nummer, Stand und Foto.
+• Schlüssel: Bezeichnung, Nummer bzw. Schließanlage, Anzahl und Fotos.
+• Abschluss: Zusammenfassung, Vereinbarungen und Unterschriften aller Beteiligten auf dem Display.
+
+PDF-BERICHT UND VERSAND
+Ein Tipp erzeugt einen übersichtlichen PDF-Bericht mit allen Angaben, Fotos und Unterschriften. Der Bericht geht an alle Teilnehmenden – über Ihre Mail-App oder direkt über Microsoft 365 (sichere Anmeldung per OAuth) bzw. per SMTP.
+
+ABNAHME AUS ÜBERGABE
+Für den Auszug übernimmt easyHandover Räume, Zähler und Schlüssel aus der Übergabe und zeigt die damaligen Werte zum Vergleich.
+
+TEXTBAUSTEINE
+Eigene Texte, z. B. zur Hausordnung oder Kaution, einmal speichern und in jedes Protokoll einfügen.
+
+SYNCHRONISIERUNG UND SICHERUNG
+Protokolle lassen sich mit SharePoint, OneDrive, Dropbox, Nextcloud oder Synology abgleichen. Zusätzlich können alle Daten als ZIP gesichert und wiederhergestellt werden.
+
+DATENSCHUTZ
+Alle Daten bleiben auf dem Gerät und in dem Speicher, den Sie selbst wählen. Es gibt keine Werbung, kein Tracking und kein Konto beim Anbieter.
+
+Anleitung: https://easyhandover.oliver-dohrenbusch.de/

@@ -1,0 +1,25 @@
+easyHandover creates handover and acceptance reports for rental spaces – flats, offices, halls and warehouses – right on site on your smartphone.
+
+A REPORT IN FIVE STEPS
+• Header data: property, rental unit, area, tenants as per lease, new address and all participants with e-mail.
+• Rooms: condition of each component as “OK”, “defect” or “n/a”, with remarks and photos. Defects are counted per room.
+• Meters: electricity, water, gas, heat and more – with number, reading and photo.
+• Keys: description, number or locking system, quantity and photos.
+• Completion: summary, agreements and signatures of everyone involved on the display.
+
+PDF REPORT AND SENDING
+One tap creates a clear PDF report with all details, photos and signatures. It is sent to all participants – via your mail app or directly via Microsoft 365 (secure OAuth sign-in) or SMTP.
+
+ACCEPTANCE FROM HANDOVER
+When a tenant moves out, easyHandover takes over rooms, meters and keys from the handover and shows the earlier values for comparison.
+
+TEXT TEMPLATES
+Save your own texts, e.g. on house rules or the deposit, once and insert them into any report.
+
+SYNC AND BACKUP
+Reports can be synchronised with SharePoint, OneDrive, Dropbox, Nextcloud or Synology. All data can also be backed up and restored as a ZIP file.
+
+PRIVACY
+All data stays on the device and in the storage you choose. No ads, no tracking and no account with the provider.
+
+Guide (German): https://easyhandover.oliver-dohrenbusch.de/
