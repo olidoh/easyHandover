@@ -3,7 +3,7 @@ package de.olidoh.easyovertaken.sync;
 import java.io.IOException;
 
 /**
- * Ein Cloud-Ordner "easyHandover". Pfade sind relativ dazu und nutzen "/" (z. B. "protokolle/&lt;id&gt;/foto_1.jpg").
+ * Ein Cloud-Ordner "easyOvertaken". Pfade sind relativ dazu und nutzen "/" (z. B. "protokolle/&lt;id&gt;/foto_1.jpg").
  */
 public interface Speicher {
 

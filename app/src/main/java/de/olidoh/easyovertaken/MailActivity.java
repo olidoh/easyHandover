@@ -150,12 +150,12 @@ public class MailActivity extends AppCompatActivity {
     private void zustimmungTeilen() {
         Intent i = new Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
-                .putExtra(Intent.EXTRA_SUBJECT, "Zustimmung für die App easyHandover (Microsoft 365)")
-                .putExtra(Intent.EXTRA_TEXT, "Hallo,\n\nbitte erteilen Sie der App easyHandover einmal die Administratorzustimmung für unseren "
+                .putExtra(Intent.EXTRA_SUBJECT, "Zustimmung für die App easyOvertaken (Microsoft 365)")
+                .putExtra(Intent.EXTRA_TEXT, "Hallo,\n\nbitte erteilen Sie der App easyOvertaken einmal die Administratorzustimmung für unseren "
                         + "Microsoft-365-Mandanten (Anmeldung als globaler Administrator oder Administrator für Cloudanwendungen):\n\n"
                         + zustimmungslink() + "\n\nDie App benötigt nur delegierte Rechte (im Namen des angemeldeten Benutzers): "
                         + "E-Mails senden (Mail.Send) und optional Dateien in SharePoint/OneDrive für die Synchronisierung.\n"
-                        + "Weitere Informationen: https://easyhandover.oliver-dohrenbusch.de/#it\n\nVielen Dank");
+                        + "Weitere Informationen: https://easyovertaken.oliver-dohrenbusch.de/#it\n\nVielen Dank");
         startActivity(Intent.createChooser(i, "Zustimmungslink teilen"));
     }
 
@@ -270,8 +270,8 @@ public class MailActivity extends AppCompatActivity {
         zeichnen();
         Weg w = e.weg();
         final String[] f = new String[1];
-        Nachricht n = new Nachricht(Collections.singletonList(an), "easyHandover – Testmail",
-                "Diese Testmail bestätigt, dass easyHandover Protokolle direkt " +
+        Nachricht n = new Nachricht(Collections.singletonList(an), "easyOvertaken – Testmail",
+                "Diese Testmail bestätigt, dass easyOvertaken Protokolle direkt " +
                         (w == Weg.MICROSOFT ? "über Microsoft 365" : "per SMTP") + " versenden kann.", null);
         Bilder.imHintergrund(() -> {
             try {

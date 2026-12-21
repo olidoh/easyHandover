@@ -17,7 +17,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:theme="@style/ThemeOverlay.EasyHandover.AppBar"
+            android:theme="@style/ThemeOverlay.EasyOvertaken.AppBar"
             app:title="@string/app_name"
             app:titleTextColor="@color/tdd_onAppBar" />
     </LinearLayout>

@@ -1,16 +1,11 @@
-# easyHandover intern veröffentlichen
-
-> **Name:** Die App hieß bis Version 1.0.5 *easyOvertaken*. Absichtlich **unverändert** geblieben (technisch nötig):
-> Paketname `de.olidoh.easyovertaken.intern` (bei Google Play nicht änderbar), Java-Paket, Umleitungs-URI
-> `de.olidoh.easyovertaken://auth`, Schlüsselordner `HiDrive\Sync\Schluessel\easyOvertaken` mit `easyovertaken-release.jks`,
-> Keystore-Alias. Cloud-Verbindungen, die vor 1.0.6 eingerichtet wurden, nutzen weiter den Ordner `easyOvertaken`.
+# easyOvertaken intern veröffentlichen
 
 Gleicher Ablauf wie bei easyTDD: nur über den Workflow `.github/workflows/release-intern.yml`
 (bauen → Signatur prüfen → Managed Google Play → GitHub-Release mit APK).
 
 ## Einmalige Einrichtung
 
-1. **Signaturschlüssel erstellen** (lokal, im Projektordner `HiDrive\Sync\Android\easyHandover`):
+1. **Signaturschlüssel erstellen** (lokal, im Projektordner `HiDrive\Sync\Android\easyOvertaken`):
    `powershell -ExecutionPolicy Bypass -File tools\release-schluessel-erstellen.ps1`
    Legt `HiDrive\Sync\Schluessel\easyOvertaken\easyovertaken-release.jks` und `keystore.properties` an und
    zeigt den **Zertifikat-SHA-256**. Schlüssel und Passwort sicher aufbewahren.
@@ -23,7 +18,7 @@ Gleicher Ablauf wie bei easyTDD: nur über den Workflow `.github/workflows/relea
    | `KEYSTORE_PASSWORD` | Passwort aus keystore.properties |
    | `KEY_ALIAS` | `easyovertaken` |
    | `KEY_PASSWORD` | Passwort aus keystore.properties |
-   | `PLAY_SERVICE_ACCOUNT_JSON` | JSON des eigenen Google-Dienstkontos für easyHandover |
+   | `PLAY_SERVICE_ACCOUNT_JSON` | JSON des eigenen Google-Dienstkontos für easyOvertaken |
 
 4. **Erste Version von Hand** in Managed Google Play anlegen (private App, Paket
    `de.olidoh.easyovertaken.intern`) – die Google-API kann eine App nicht neu anlegen, nur aktualisieren.

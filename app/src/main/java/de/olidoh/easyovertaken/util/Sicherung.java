@@ -31,7 +31,7 @@ public final class Sicherung {
 
     public static File erstellen(Context c) throws IOException {
         ProtokollStore store = new ProtokollStore(c);
-        String name = "easyHandover-Sicherung-" + new SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.GERMANY).format(new Date()) + ".zip";
+        String name = "easyOvertaken-Sicherung-" + new SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.GERMANY).format(new Date()) + ".zip";
         File zip = new File(exportOrdner(c), name);
         try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zip))) {
             hinzufuegen(out, store.basis(), "protokolle/");
@@ -81,7 +81,7 @@ public final class Sicherung {
                 n++;
             }
         }
-        if (n == 0) throw new IOException("Die Datei enthält keine easyHandover-Sicherung.");
+        if (n == 0) throw new IOException("Die Datei enthält keine easyOvertaken-Sicherung.");
         return n;
     }
 }

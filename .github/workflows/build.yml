@@ -45,6 +45,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: easyHandover-test-apk
+          name: easyOvertaken-test-apk
           path: app/build/outputs/apk/intern/debug/app-intern-debug.apk
           retention-days: 14

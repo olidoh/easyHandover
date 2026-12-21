@@ -85,7 +85,7 @@ public final class Ui {
         int p = dp(c, 16);
         inner.setPadding(p, p, p, p);
         card.addView(inner);
-        if (titel != null) inner.addView(text(inner, titel, R.style.TextAppearance_EasyHandover_SectionTitle));
+        if (titel != null) inner.addView(text(inner, titel, R.style.TextAppearance_EasyOvertaken_SectionTitle));
         return inner;
     }
 
@@ -105,7 +105,7 @@ public final class Ui {
 
     /** Ueberschrift ueber einer Gruppe von Kacheln (Startseite). */
     public static void abschnitt(ViewGroup parent, String s) {
-        TextView t = text(parent, s, R.style.TextAppearance_EasyHandover_Overline);
+        TextView t = text(parent, s, R.style.TextAppearance_EasyOvertaken_Overline);
         t.setAllCaps(true);
         LinearLayout.LayoutParams lp = breit();
         Context c = parent.getContext();
@@ -141,9 +141,9 @@ public final class Ui {
         row.addView(iv, new LinearLayout.LayoutParams(dp(c, 48), dp(c, 48)));
 
         LinearLayout texte = vertikal(c, 2);
-        texte.addView(text(texte, titel, R.style.TextAppearance_EasyHandover_ActionTitle));
+        texte.addView(text(texte, titel, R.style.TextAppearance_EasyOvertaken_ActionTitle));
         if (untertitel != null && !untertitel.isEmpty())
-            texte.addView(text(texte, untertitel, R.style.TextAppearance_EasyHandover_ActionSubtitle));
+            texte.addView(text(texte, untertitel, R.style.TextAppearance_EasyOvertaken_ActionSubtitle));
         row.addView(texte, gewicht(1));
 
         ImageView chev = new ImageView(c);

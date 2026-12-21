@@ -27,7 +27,7 @@ import de.olidoh.easyovertaken.pdf.PdfBericht;
  * Gleicht alle Protokolle mit dem verbundenen Cloud-Ordner ab.
  *
  * <pre>
- * easyHandover/
+ * easyOvertaken/
  *   index.json                     Stand aller Protokolle (geaendert, geloescht, Dateien, Bericht)
  *   protokolle/&lt;id&gt;/protokoll.json
  *   protokolle/&lt;id&gt;/foto_….jpg, unterschrift_….png
@@ -102,7 +102,7 @@ public final class Abgleich {
         switch (a) {
             case SHAREPOINT:
                 String d = konten.sharePointLaufwerk();
-                return d == null ? null : GraphSpeicher.sharePoint(oauth(a), d, konten.ordner());
+                return d == null ? null : GraphSpeicher.sharePoint(oauth(a), d);
             case ONEDRIVE:
                 return GraphSpeicher.oneDrive(oauth(a));
             case DROPBOX:
@@ -112,7 +112,7 @@ public final class Abgleich {
                 String pw = konten.webDavPasswort();
                 okhttp3.HttpUrl u = url == null ? null : okhttp3.HttpUrl.parse(url);
                 if (u == null || pw == null) return null;
-                return new WebDavSpeicher(u, konten.webDavBenutzer(), pw, a.name, konten.ordner());
+                return new WebDavSpeicher(u, konten.webDavBenutzer(), pw, a.name);
         }
     }
 

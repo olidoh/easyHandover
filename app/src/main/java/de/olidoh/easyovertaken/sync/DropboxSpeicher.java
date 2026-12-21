@@ -10,7 +10,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 
 /**
- * Dropbox mit Zugriffsart "App folder": Die Daten liegen in Dropbox › Apps › easyHandover, die App sieht nichts anderes.
+ * Dropbox mit Zugriffsart "App folder": Die Daten liegen in Dropbox › Apps › easyOvertaken, die App sieht nichts anderes.
  * Als Stand dient die Dropbox-Revision (rev).
  */
 public final class DropboxSpeicher implements Speicher {

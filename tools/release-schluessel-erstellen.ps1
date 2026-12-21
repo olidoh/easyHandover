@@ -1,4 +1,4 @@
-# Erstellt den Release-Signaturschluessel fuer easyHandover und die Datei keystore.properties.
+# Erstellt den Release-Signaturschluessel fuer easyOvertaken und die Datei keystore.properties.
 # Im eigenen Terminal ausfuehren; die Passwoerter tippen Sie selbst ein (sie werden nicht angezeigt).
 #
 # WICHTIG: Schluesseldatei UND Passwort sicher aufbewahren (z. B. Passwortmanager + Kopie auf einem
@@ -26,7 +26,7 @@ function Finde-Keytool {
 }
 $keytool  = Finde-Keytool
 $projekt  = Split-Path -Parent $PSScriptRoot
-# Alle Schluessel liegen zentral in HiDrive\Sync\Schluessel (Projekt liegt in HiDrive\Sync\Android\easyHandover)
+# Alle Schluessel liegen zentral in HiDrive\Sync\Schluessel (Projekt liegt in HiDrive\Sync\Android\easyOvertaken)
 $ordner   = Join-Path (Split-Path -Parent (Split-Path -Parent $projekt)) 'Schluessel\easyOvertaken'
 $schluessel = Join-Path $ordner 'easyovertaken-release.jks'
 $eigenschaften = Join-Path $projekt 'keystore.properties'
@@ -53,7 +53,7 @@ if ($LASTEXITCODE -ne 0) { throw 'keytool ist fehlgeschlagen.' }
 # Relativ zum Projektordner, damit keystore.properties auf jedem Rechner (anderer Benutzername) passt
 $pfad = '../../Schluessel/easyOvertaken/easyovertaken-release.jks'
 @"
-# Release-Signatur fuer easyHandover - NICHT ins Git (steht in .gitignore)
+# Release-Signatur fuer easyOvertaken - NICHT ins Git (steht in .gitignore)
 storeFile=$pfad
 storePassword=$p1Datei
 keyAlias=easyovertaken

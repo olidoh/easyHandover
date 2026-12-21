@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">easyHandover</string>
+    <string name="app_name">easyOvertaken</string>
     <string name="pdf_vorschau">PDF-Vorschau</string>
     <string name="protokoll_loeschen">Protokoll löschen</string>
 </resources>

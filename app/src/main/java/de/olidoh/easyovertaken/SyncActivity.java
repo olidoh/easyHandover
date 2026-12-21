@@ -132,7 +132,7 @@ public class SyncActivity extends AppCompatActivity {
     private void formular(LinearLayout k, Anbieter a) {
         k.addView(Ui.text(k, a.name, com.google.android.material.R.style.TextAppearance_Material3_TitleMedium));
         if (a == Anbieter.SHAREPOINT) {
-            Ui.hinweis(k, "Adresse der SharePoint-Site und Name der Dokumentbibliothek. Die Daten liegen dort im Ordner „easyHandover“. "
+            Ui.hinweis(k, "Adresse der SharePoint-Site und Name der Dokumentbibliothek. Die Daten liegen dort im Ordner „easyOvertaken“. "
                     + "Wer sie sehen darf, regeln die Berechtigungen in SharePoint.");
             TextInputEditText site = Ui.feld(k, "Site, z. B. firma.sharepoint.com/sites/Team", konten.sharePointSiteEingabe(),
                     InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI, null);
@@ -151,9 +151,9 @@ public class SyncActivity extends AppCompatActivity {
             return;
         }
         boolean nc = a == Anbieter.NEXTCLOUD;
-        Ui.hinweis(k, nc ? "Serveradresse, Benutzername und ein App-Passwort (Nextcloud › Einstellungen › Sicherheit). Ordner: Apps/easyHandover."
+        Ui.hinweis(k, nc ? "Serveradresse, Benutzername und ein App-Passwort (Nextcloud › Einstellungen › Sicherheit). Ordner: Apps/easyOvertaken."
                 : "Paket „WebDAV Server“ mit HTTPS (Port 5006). Adresse samt freigegebenem Ordner, z. B. nas.example.de:5006/home. "
-                + "Das Zertifikat muss gültig sein. Ordner: Apps/easyHandover.");
+                + "Das Zertifikat muss gültig sein. Ordner: Apps/easyOvertaken.");
         TextInputEditText url = Ui.feld(k, nc ? "Serveradresse, z. B. cloud.example.de" : "Adresse, z. B. nas.example.de:5006/home", "",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI, null);
         TextInputEditText user = Ui.feld(k, "Benutzername", "", InputType.TYPE_CLASS_TEXT, null);
@@ -189,7 +189,7 @@ public class SyncActivity extends AppCompatActivity {
                     basis = WebDavSpeicher.adresse(eingabe, null);
                 }
                 if (basis == null) throw new IllegalArgumentException("Ungültige Adresse.");
-                new WebDavSpeicher(basis, user, pw, a.name, konten.ordner()).pruefen();
+                new WebDavSpeicher(basis, user, pw, a.name).pruefen();
                 konten.webDavSpeichern(basis.toString(), user, pw);
                 konten.anbieterSetzen(a);
             } catch (Exception e) {
@@ -227,7 +227,7 @@ public class SyncActivity extends AppCompatActivity {
                     if (a == Anbieter.SHAREPOINT) {
                         GraphSpeicher.Bibliothek b = GraphSpeicher.bibliothekFinden(o, konten.sharePointSiteEingabe(), konten.sharePointBibliothekEingabe());
                         konten.sharePointSpeichern(b.id, b.name);
-                        GraphSpeicher.sharePoint(o, b.id, konten.ordner()).pruefen();
+                        GraphSpeicher.sharePoint(o, b.id).pruefen();
                     } else if (a == Anbieter.ONEDRIVE) {
                         GraphSpeicher.oneDrive(o).pruefen();
                     }
@@ -251,7 +251,7 @@ public class SyncActivity extends AppCompatActivity {
 
     private void verbunden(Anbieter a) {
         LinearLayout k = Ui.karte(inhalt, "Verbunden mit " + a.name);
-        String ort = a == Anbieter.SHAREPOINT && konten.sharePointName() != null ? konten.sharePointName() + " › " + konten.ordner() : a.ordner;
+        String ort = a == Anbieter.SHAREPOINT && konten.sharePointName() != null ? konten.sharePointName() + " › easyOvertaken" : a.ordner;
         Ui.hinweis(k, "Ordner: " + ort);
         TextView status = Ui.hinweis(k, statusText());
         if (konten.letzterFehler() != null && !Abgleich.laeuft() && !beschaeftigt) {

@@ -21,8 +21,8 @@ android {
         minSdk 26
         targetSdk 36
         // versionCode bei JEDER Veroeffentlichung erhoehen (tools/version_erhoehen.py)
-        versionCode 7
-        versionName '1.0.6'
+        versionCode 6
+        versionName '1.0.5'
 
         // Anmeldung bei Microsoft (SharePoint, OneDrive) und Dropbox per AppAuth, Umleitungs-URI de.olidoh.easyovertaken://auth
         manifestPlaceholders = [appAuthRedirectScheme: 'de.olidoh.easyovertaken']
@@ -34,11 +34,6 @@ android {
 
     testOptions {
         unitTests.includeAndroidResources = true
-        unitTests.all {
-            // Bildschirmfotos fuer Anleitung/Store: ./gradlew testInternDebugUnitTest -Pbildschirmfotos
-            systemProperty 'bildschirmfotos', project.hasProperty('bildschirmfotos') ? 'ja' : 'nein'
-            systemProperty 'bildschirmfotos.ziel', "${rootDir}/bildschirmfotos"
-        }
     }
 
     buildFeatures {
