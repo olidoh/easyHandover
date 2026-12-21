@@ -1,5 +1,7 @@
 # Hinweise für Claude
 
+- App heißt **easyHandover** (bis 1.0.5 easyOvertaken). Paketname, Java-Paket `de.olidoh.easyovertaken`, Umleitungs-URI und Schlüsselordner `Schluessel\easyOvertaken` behalten den alten Namen – nicht „aufräumen“.
+
 - App: Java, XML/Material 3, Design wie easyTDD (Farben in `res/values/colors.xml`, `#960019`). Oberflächen werden
   größtenteils per Code gebaut (`ui/Ui.java`, Reiter in `seiten/`).
 - Daten: ein Ordner je Protokoll unter `files/protokolle/<id>/` mit `protokoll.json`, Fotos und Unterschriften.

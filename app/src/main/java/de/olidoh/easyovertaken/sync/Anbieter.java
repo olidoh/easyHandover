@@ -2,11 +2,11 @@ package de.olidoh.easyovertaken.sync;
 
 /** Wohin die Protokolle synchronisiert werden. Es ist immer hoechstens ein Ziel verbunden. */
 public enum Anbieter {
-    SHAREPOINT("SharePoint", "Dokumentbibliothek › easyOvertaken"),
-    ONEDRIVE("OneDrive", "OneDrive › Apps › easyOvertaken"),
-    DROPBOX("Dropbox", "Dropbox › Apps › easyOvertaken"),
-    NEXTCLOUD("Nextcloud", "Nextcloud › Apps › easyOvertaken"),
-    SYNOLOGY("Synology NAS", "freigegebener Ordner › Apps › easyOvertaken");
+    SHAREPOINT("SharePoint", "Dokumentbibliothek › easyHandover"),
+    ONEDRIVE("OneDrive", "OneDrive › Apps › easyHandover"),
+    DROPBOX("Dropbox", "Dropbox › Apps › easyHandover"),
+    NEXTCLOUD("Nextcloud", "Nextcloud › Apps › easyHandover"),
+    SYNOLOGY("Synology NAS", "freigegebener Ordner › Apps › easyHandover");
 
     public final String name;
     public final String ordner;

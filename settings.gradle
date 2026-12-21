@@ -1,2 +1,2 @@
-rootProject.name = 'easyOvertaken'
+rootProject.name = 'easyHandover'
 include ':app'

@@ -42,7 +42,17 @@ public final class Konten {
         SharedPreferences.Editor e = prefs.edit();
         if (a == null) e.remove("anbieter");
         else e.putString("anbieter", a.name());
+        if (a != null && !prefs.contains("ordner")) e.putString("ordner", ORDNER);
         e.apply();
+    }
+
+    /** Name des Cloud-Ordners. Neue Verbindungen: "easyHandover"; vor der Umbenennung (1.0.6) eingerichtete behalten "easyOvertaken". */
+    public static final String ORDNER = "easyHandover";
+    static final String ORDNER_ALT = "easyOvertaken";
+
+    public String ordner() {
+        if (prefs.contains("ordner")) return prefs.getString("ordner", ORDNER);
+        return prefs.contains("anbieter") ? ORDNER_ALT : ORDNER;
     }
 
     public boolean automatisch() {

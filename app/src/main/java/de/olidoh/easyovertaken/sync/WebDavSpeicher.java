@@ -18,7 +18,7 @@ import okhttp3.Response;
 /**
  * Nextcloud oder Synology (Paket "WebDAV Server") per WebDAV, wie in re.list und AkkuExtend.
  * Basis ist die WebDAV-Adresse des eigenen Speichers, z. B. https://cloud.example.de/remote.php/dav/files/oli/
- * oder https://nas.example.de:5006/home/. Die Daten liegen darunter in Apps/easyOvertaken/.
+ * oder https://nas.example.de:5006/home/. Die Daten liegen darunter in Apps/easyHandover/.
  */
 public final class WebDavSpeicher implements Speicher {
     private static final String PROPFIND = "<?xml version=\"1.0\" encoding=\"utf-8\"?>"
@@ -29,14 +29,17 @@ public final class WebDavSpeicher implements Speicher {
     private final String name;
     private final Set<String> vorhandeneOrdner = new HashSet<>();
 
-    public WebDavSpeicher(HttpUrl basis, String benutzer, String passwort, String name) {
+    private final String ordner; // Cloud-Ordner unter Apps/
+
+    public WebDavSpeicher(HttpUrl basis, String benutzer, String passwort, String name, String ordner) {
         this.basis = basis;
+        this.ordner = ordner;
         this.auth = Credentials.basic(benutzer, passwort, StandardCharsets.UTF_8);
         this.name = name;
     }
 
     private HttpUrl url(String pfad, boolean ordner) {
-        HttpUrl.Builder b = basis.newBuilder().addPathSegment("Apps").addPathSegment("easyOvertaken");
+        HttpUrl.Builder b = basis.newBuilder().addPathSegment("Apps").addPathSegment(this.ordner);
         for (String s : pfad.split("/")) if (!s.isEmpty()) b.addPathSegment(s);
         if (ordner) b.addPathSegment("");
         return b.build();
@@ -81,11 +84,11 @@ public final class WebDavSpeicher implements Speicher {
         ordnerAnlegen("x");
     }
 
-    /** Legt alle Ordner oberhalb von pfad an (Apps, easyOvertaken, ...). */
+    /** Legt alle Ordner oberhalb von pfad an (Apps, easyHandover, ...). */
     private void ordnerAnlegen(String pfad) throws IOException {
         StringBuilder stufe = new StringBuilder();
         String[] teile = pfad.split("/");
-        // Apps und Apps/easyOvertaken
+        // Apps und Apps/easyHandover
         if (!vorhandeneOrdner.contains("")) {
             HttpUrl apps = basis.newBuilder().addPathSegment("Apps").addPathSegment("").build();
             if (!existiert(url("", true))) {

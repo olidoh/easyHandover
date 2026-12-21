@@ -209,7 +209,7 @@ public final class PdfBericht {
         // Kopfzeile
         fill.setColor(ROT);
         c.drawRect(0, 0, B, 6, fill);
-        c.drawText("easyOvertaken · " + p.artText() + "sprotokoll · " + p.titel(), RAND, 24, klein);
+        c.drawText("easyHandover · " + p.artText() + "sprotokoll · " + p.titel(), RAND, 24, klein);
         y = RAND + 6;
     }
 
